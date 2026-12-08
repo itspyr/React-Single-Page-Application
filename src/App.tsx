@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react'
 import PlanetCard from './components/PlanetCard'
-import {getPlanets} from './services/planetService'
+import SearchBar from "./components/SearchBar.tsx";
+import { getPlanets, searchPlanetsByName } from './services/planetService'
 
 type Planet = {
   name: string
   temperature: number
   distance_light_year: number
 }
+
+
 
 function App() {
   const [planets, setPlanets] = useState<Planet[]>([])
@@ -19,9 +22,15 @@ function App() {
     loadPlanets()
   }, [])
 
+  async function handleSearch(query: string) {
+    const data = await searchPlanetsByName(query)
+    setPlanets(data)
+  }
+
   return (
       <main>
         <h1>Planet Explorer</h1>
+        <SearchBar onSearch={handleSearch} />
 
         {planets.map((planet) => (
             <PlanetCard

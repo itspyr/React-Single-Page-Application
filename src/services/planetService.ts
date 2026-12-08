@@ -21,3 +21,11 @@ export async function getPlanets() {
     })
     return response.data
 }
+
+export async function searchPlanetsByName(planetSearchedByUser: string) {
+    const response = await axios.get('https://api.api-ninjas.com/v1/planets', {
+        params: {name: planetSearchedByUser},
+        headers: {'X-Api-Key': import.meta.env.VITE_API_KEY},
+    })
+    return response.data
+}
