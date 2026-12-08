@@ -1,3 +1,10 @@
+# React Single Page Application
+
+React SPA that consumes data from a public REST API.
+
+## API
+API Ninjas Planets: https://api-ninjas.com/api/planets
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
