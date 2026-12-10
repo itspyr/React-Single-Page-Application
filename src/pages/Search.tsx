@@ -11,7 +11,7 @@ type Planet = {
 
 
 
-function Home() {
+function Search() {
     const [planets, setPlanets] = useState<Planet[]>([])
 
     useEffect(() => {
@@ -44,4 +44,4 @@ function Home() {
     )
 }
 
-export default Home
+export default Search

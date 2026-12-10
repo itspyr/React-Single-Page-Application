@@ -1,12 +1,13 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
-import Home from './pages/Home'
+import Search from './pages/Search.tsx'
 
 function App() {
   return (
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
+          <Route path="/search" element={<Search />} />
+
           {/* add your page here!!: <Route path="/your-path" element={<YourPage />} /> */}
         </Route>
       </Routes>
