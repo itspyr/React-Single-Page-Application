@@ -1,15 +1,19 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
+import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
+import Login from './pages/Login'
 
 function App() {
   return (
-      <Routes>
-        <Route element={<Layout />}>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/login" element={<Login />} />
+        <Route element={<ProtectedRoute />}>
           <Route path="/" element={<Home />} />
-          {/* add your page here!!: <Route path="/your-path" element={<YourPage />} /> */}
         </Route>
-      </Routes>
+      </Route>
+    </Routes>
   )
 }
 
