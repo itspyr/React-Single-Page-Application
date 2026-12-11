@@ -29,8 +29,8 @@ function Search() {
 
     return (
         <main className="search-page">
-            <h1>Planet Explorer</h1>
-            <p className="tagline">Search across the universe...</p>
+            <h1>PLANETDEX</h1>
+            <p className="tagline">Light-years away. One search closer...</p>
             <SearchBar onSearch={handleSearch} />
         </main>
     )

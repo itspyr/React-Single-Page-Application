@@ -1,13 +1,18 @@
+/* Whole search page (tyler) */
 .search-page {
+    /* stack title, tagline, search bar top-to-bottom, and centered */
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    /* max height of page 100vh but subtracting nav bar height so no scroll shows */
+
+    /* full screen height minus nav bar so no scrollbar */
     min-height: calc(100vh - 64px);
-    background-color: #000;
-    position: relative;
-    /* individual stars all placed at different spots on page VVV */
+
+    background-color: #000;   /* gives black space background */
+    position: relative;       /* lets the twinkle layer sit inside this page */
+
+    /* static stars - each line is one tiny white dot at a spot in the background */
     background-image:
             radial-gradient(1px 1px at 20% 30%, white, transparent),
             radial-gradient(1px 1px at 60% 70%, white, transparent),
@@ -23,29 +28,140 @@
             radial-gradient(1px 1px at 18% 75%, white, transparent),
             radial-gradient(1px 1px at 20% 65%, white, transparent);
 
-    background-size: 250px 250px;
+    /* the stars above form a 250px tile that repeats across the page */
+    background-size: 350px 350px;
 }
 
+/* Twinkling star layer (sits on top of the still stars) */
 .search-page::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0; /* stretches to cover the whole search page */
+
+    /* different stars than the still layer */
     background-image:
             radial-gradient(2px 2px at 10% 50%, white, transparent),
             radial-gradient(1px 1px at 50% 10%, white, transparent),
-            radial-gradient(2px 2px at 90% 60%, white, transparent);
+            radial-gradient(2px 2px at 90% 60%, white, transparent),
             radial-gradient(2px 2px at 20% 70%, white, transparent),
             radial-gradient(1px 1px at 75% 20%, white, transparent),
             radial-gradient(2px 2px at 10% 90%, white, transparent);
+
     background-size: 200px 200px;
+
+    /* fade in and out every 3 seconds, forever */
     animation: twinkle 3s ease-in-out infinite alternate;
+
     pointer-events: none;
 }
+
+/* the fade is dim to bright */
 @keyframes twinkle {
     from { opacity: 0.2; }
     to { opacity: 1; }
 }
 
+/* keeps the title, tagline, and search bar above the star layer */
 .search-page > * {
     position: relative;
+}
+
+/* Title section */
+.search-page h1 {
+    font-size: 5rem; /* 5x normal text size to draw attention */
+    margin: 50px;
+    color: #FCF9EC;
+    letter-spacing: 2px;
+}
+
+/* Tagline under the title */
+.search-page .tagline {
+    font-size: 1.5rem; /* a bit bigger than normal text */
+    color: #C9B5E0; /* lavender from palette */
+    margin-bottom: 1.25rem; /* space before the search bar */
+}
+
+/* Search bar: input + button side by side */
+.search-page form {
+    display: flex; /* input and button in a row */
+    width: 100%;
+}
+
+/* The text box */
+.search-page input {
+    flex: 1; /* take up all the space the button doesn't */
+    padding: 1rem 1.5rem; /* space inside the box */
+    font-size: 1.1rem;
+    color: #FCF9EC;
+    background: rgba(96, 97, 182, 0.15); /* faint periwinkle, and see through */
+    border: 2px solid #6061B6;
+    border-right: none; /* no line between box and button */
+    border-radius: 999px 0 0 999px;
+    outline: none; /* remove the browser's default focus ring */
+}
+
+/* placeholder text ("Search planets...") */
+.search-page input::placeholder {
+    color: #C9B5E0;
+    opacity: 0.7;
+}
+
+/* when the box is clicked into */
+.search-page input:focus {
+    border-color: #C9B5E0;
+    box-shadow: 0 0 15px rgba(201, 181, 224, 0.4); /* soft glow */
+}
+
+/* The button */
+.search-page button {
+    padding: 1rem 1.75rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #FCF9EC;
+    background: #6061B6;
+    border: 2px solid #6061B6;
+    border-radius: 0 999px 999px 0;
+    cursor: pointer; /* hand cursor on hover */
+    transition: background 0.2s; /* smooth color change on hover */
+}
+
+/* when the mouse is over the button */
+.search-page button:hover {
+    background: #7778d0; /* a bit lighter */
+}
+
+/* Wrapper around search bar + dropdown */
+.search-page .search-wrapper {
+    position: relative; /* dropdown positions itself relative to this */
+    width: min(600px, 90vw); /* same width the form used to have */
+}
+
+/* The dropdown list */
+.search-page .suggestions {
+    position: absolute; /* float over the page instead of pushing stuff down */
+    top: 100%; /* start right below the search bar */
+    left: 0;
+    right: 0;
+    margin: 0.5rem 0 0; /* small gap under the bar */
+    padding: 0.5rem 0;
+    list-style: none; /* remove the bullet points */
+    background: #00105B;
+    border: 2px solid #6061B6;
+    border-radius: 1rem; /* rounded corners */
+    max-height: 250px; /* don't get any taller than this! */
+    overflow-y: auto; /* scroll instead if there are lots */
+    text-align: left;
+    z-index: 10; /* sit on top of everything else */
+}
+
+/* Each suggestion */
+.search-page .suggestions li {
+    padding: 0.6rem 1.5rem;
+    color: #FCF9EC;
+    cursor: pointer; /* hand cursor, looks clickable */
+}
+
+/* highlight - the one under the mouse */
+.search-page .suggestions li:hover {
+    background: rgba(96, 97, 182, 0.3);
 }
