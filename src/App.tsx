@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
-import Home from './pages/Home'
+import Search from './pages/Search'
 import Login from './pages/Login'
 
 function App() {
@@ -10,7 +10,8 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/login" element={<Login />} />
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<Home />} />
+            <Route path="/" element={<Search />} />
+            <Route path="/search" element={<Search />} />
         </Route>
       </Route>
     </Routes>
