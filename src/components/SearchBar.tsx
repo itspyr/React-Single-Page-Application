@@ -9,7 +9,6 @@ type SearchBarProps = {
 // destructure goes on here
 function SearchBar({ onSearch }: SearchBarProps) {
     const [searchText, setSearchText] = useState("")
-    const [lastSearch, setLastSearch] = useState("")
     const [suggestions, setSuggestions] = useState<string[]>([])
 
     useEffect(() => {
@@ -36,7 +35,6 @@ function SearchBar({ onSearch }: SearchBarProps) {
 
     function handleSubmit(e: FormEvent) {
         e.preventDefault()
-        setLastSearch(searchText)
         onSearch(searchText)
     }
 
@@ -56,7 +54,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
             {searchText && suggestions.length > 0 && (
                 <ul className="suggestions">
                     {suggestions.map((name) => (
-                        <li key={name}>{name}</li>
+                        <li key={name} onClick={() => onSearch(name)}>{name}</li>
                     ))}
                 </ul>
             )}

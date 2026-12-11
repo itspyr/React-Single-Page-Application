@@ -1,30 +1,12 @@
-import { useState, useEffect } from 'react'
 import SearchBar from "../components/SearchBar.tsx";
-import { getPlanets, searchPlanetsByName } from '../services/planetService'
 import './Search.css'
-
-type Planet = {
-    name: string
-    temperature: number
-    distance_light_year: number
-}
-
-
+import {useNavigate} from "react-router-dom";
 
 function Search() {
-    const [planets, setPlanets] = useState<Planet[]>([])
+    const navigate = useNavigate()
 
-    useEffect(() => {
-        async function loadPlanets() {
-            const data = await getPlanets()
-            setPlanets(data)
-        }
-        loadPlanets()
-    }, [])
-
-    async function handleSearch(query: string) {
-        const data = await searchPlanetsByName(query)
-        setPlanets(data)
+    function handleSearch(query: string) {
+        navigate(`/results?name=${encodeURIComponent(query)}`)
     }
 
     return (
