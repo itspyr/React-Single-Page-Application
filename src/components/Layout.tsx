@@ -25,7 +25,7 @@ function Layout() {
         }}
       >
         <Link to="/" style={{ color: '#FCF9EC', textDecoration: 'none', fontWeight: 700 }}>
-          PlanetDex
+          PLANETDEX
         </Link>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
