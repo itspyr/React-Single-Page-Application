@@ -1,0 +1,51 @@
+.search-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* max height of page 100vh but subtracting nav bar height so no scroll shows */
+    min-height: calc(100vh - 64px);
+    background-color: #000;
+    position: relative;
+    /* individual stars all placed at different spots on page VVV */
+    background-image:
+            radial-gradient(1px 1px at 20% 30%, white, transparent),
+            radial-gradient(1px 1px at 60% 70%, white, transparent),
+            radial-gradient(2px 2px at 80% 20%, white, transparent),
+            radial-gradient(1px 1px at 40% 90%, white, transparent),
+            radial-gradient(1px 1px at 30% 80%, white, transparent),
+            radial-gradient(1px 1px at 10% 20%, white, transparent),
+            radial-gradient(1px 1px at 50% 25%, white, transparent),
+            radial-gradient(1px 1px at 5% 90%, white, transparent),
+            radial-gradient(2px 2px at 50% 15%, white, transparent),
+            radial-gradient(1px 1px at 10% 20%, white, transparent),
+            radial-gradient(1px 1px at 50% 31%, white, transparent),
+            radial-gradient(1px 1px at 18% 75%, white, transparent),
+            radial-gradient(1px 1px at 20% 65%, white, transparent);
+
+    background-size: 250px 250px;
+}
+
+.search-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+            radial-gradient(2px 2px at 10% 50%, white, transparent),
+            radial-gradient(1px 1px at 50% 10%, white, transparent),
+            radial-gradient(2px 2px at 90% 60%, white, transparent);
+            radial-gradient(2px 2px at 20% 70%, white, transparent),
+            radial-gradient(1px 1px at 75% 20%, white, transparent),
+            radial-gradient(2px 2px at 10% 90%, white, transparent);
+    background-size: 200px 200px;
+    animation: twinkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+.search-page > * {
+    position: relative;
+}

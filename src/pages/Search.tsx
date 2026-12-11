@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import PlanetCard from '../components/PlanetCard'
 import SearchBar from "../components/SearchBar.tsx";
 import { getPlanets, searchPlanetsByName } from '../services/planetService'
+import './Search.css'
 
 type Planet = {
     name: string
@@ -28,18 +28,10 @@ function Search() {
     }
 
     return (
-        <main>
+        <main className="search-page">
             <h1>Planet Explorer</h1>
+            <p className="tagline">Search across the universe...</p>
             <SearchBar onSearch={handleSearch} />
-
-            {planets.map((planet) => (
-                <PlanetCard
-                    key={planet.name}
-                    name={planet.name}
-                    temperature={planet.temperature}
-                    distanceLightYears={planet.distance_light_year}
-                />
-            ))}
         </main>
     )
 }
