@@ -2,6 +2,14 @@ export type StoredUser = {
   username: string
   salt: string
   passcodeHash: string
+  name?: string
+  email?: string
+}
+
+export type UserDetails = {
+  username: string
+  name: string
+  email: string
 }
 
 export type AuthUser = {
