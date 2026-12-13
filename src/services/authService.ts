@@ -1,12 +1,12 @@
-import type { AuthUser, StoredUser } from '../types/auth'
+import type { AuthUser, StoredUser, UserDetails } from '../types/auth'
 
 const USERS_KEY = 'planetdex_users'
 const SESSION_KEY = 'planetdex_session'
 
 function toHex(bytes: Uint8Array): string {
   return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('')
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
 }
 
 function createSalt(): string {
@@ -85,7 +85,7 @@ export async function registerUser(username: string, passcode: string): Promise<
   const users = getStoredUsers()
 
   const alreadyExists = users.some(
-    (u) => u.username.toLowerCase() === trimmed.toLowerCase()
+      (u) => u.username.toLowerCase() === trimmed.toLowerCase()
   )
   if (alreadyExists) {
     throw new Error('That username is already taken.')
@@ -104,8 +104,8 @@ export async function registerUser(username: string, passcode: string): Promise<
 }
 
 export async function resetUserPasscode(
-  username: string,
-  newPasscode: string
+    username: string,
+    newPasscode: string
 ): Promise<void> {
   const normalized = username.trim().toLowerCase()
   const users = getStoredUsers()
@@ -119,12 +119,85 @@ export async function resetUserPasscode(
   const passcodeHash = await hashPasscode(newPasscode, salt)
 
   users[index] = {
-    username: users[index].username,
+    ...users[index],
     salt,
     passcodeHash,
   }
 
   saveUsers(users)
+}
+
+function findUserIndex(users: StoredUser[], username: string): number {
+  const normalized = username.trim().toLowerCase()
+  return users.findIndex((u) => u.username.toLowerCase() === normalized)
+}
+
+export function getUserDetails(username: string): UserDetails | null {
+  const users = getStoredUsers()
+  const user = users[findUserIndex(users, username)]
+  if (!user) return null
+  return {
+    username: user.username,
+    name: user.name ?? user.username,
+    email: user.email ?? '',
+  }
+}
+
+export function updateUserDetails(currentUsername: string, details: UserDetails): AuthUser {
+  const users = getStoredUsers()
+  const index = findUserIndex(users, currentUsername)
+  if (index === -1) {
+    throw new Error('No account found with that username.')
+  }
+
+  const newUsername = details.username.trim()
+  const taken = users.some(
+      (u, i) => i !== index && u.username.toLowerCase() === newUsername.toLowerCase()
+  )
+  if (taken) {
+    throw new Error('That username is already taken.')
+  }
+
+  users[index] = {
+    ...users[index],
+    username: newUsername,
+    name: details.name.trim(),
+    email: details.email.trim(),
+  }
+  saveUsers(users)
+  return saveSession(newUsername)
+}
+
+export async function changeUserPasscode(
+    username: string,
+    currentPasscode: string,
+    newPasscode: string
+): Promise<void> {
+  const users = getStoredUsers()
+  const index = findUserIndex(users, username)
+  if (index === -1) {
+    throw new Error('No account found with that username.')
+  }
+
+  const currentHash = await hashPasscode(currentPasscode, users[index].salt)
+  if (currentHash !== users[index].passcodeHash) {
+    throw new Error('Your current password is incorrect.')
+  }
+
+  const salt = createSalt()
+  const passcodeHash = await hashPasscode(newPasscode, salt)
+  users[index] = { ...users[index], salt, passcodeHash }
+  saveUsers(users)
+}
+
+export function deleteUser(username: string): void {
+  const users = getStoredUsers()
+  const index = findUserIndex(users, username)
+  if (index === -1) {
+    throw new Error('No account found with that username.')
+  }
+  saveUsers(users.filter((_, i) => i !== index))
+  logoutUser()
 }
 
 export function logoutUser(): void {
