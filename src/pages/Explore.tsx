@@ -6,29 +6,46 @@ type Planet = {
     name: string
     temperature: number
     distance_light_year: number
-
 }
 
 function Explore() {
     const [planets, setPlanets] = useState<Planet[]>([])
     const [offset, setOffset] = useState(0)
+
+    // what's typed in each filter box
     const [minTemp, setMinTemp] = useState('')
     const [maxTemp, setMaxTemp] = useState('')
     const [maxDistance, setMaxDistance] = useState('')
     const [minMass, setMinMass] = useState('')
     const [maxMass, setMaxMass] = useState('')
-    const [filters, setFilters] = useState<PlanetFilters>({})
 
+    // filters actually applied (only changes on Apply)
+    const [filters, setFilters] = useState<PlanetFilters>({})
+    const [error, setError] = useState('')
+
+    // fetch whenever the filters or page change
     useEffect(() => {
         async function loadPlanets() {
-            const data = await getPlanetsFiltered(filters, offset)   // ← filters, not {}
+            const data = await getPlanetsFiltered(filters, offset)
             setPlanets(data)
         }
         loadPlanets()
-    }, [filters, offset]) // ← watch both
+    }, [filters, offset])
 
     function handleApply(e: FormEvent) {
-        e.preventDefault()
+        e.preventDefault() // always first: stops the page reload
+
+        // validation: min can't be bigger than max
+        if (minTemp && maxTemp && Number(minTemp) > Number(maxTemp)) {
+            setError("Min temp can't be higher than max temp")
+            return
+        }
+        if (minMass && maxMass && Number(minMass) > Number(maxMass)) {
+            setError("Min mass can't be higher than max mass")
+            return
+        }
+
+        setError('') // valid, so clear any old error
         setFilters({
             min_temperature: minTemp ? Number(minTemp) : undefined,
             max_temperature: maxTemp ? Number(maxTemp) : undefined,
@@ -36,11 +53,13 @@ function Explore() {
             min_mass: minMass ? Number(minMass) : undefined,
             max_mass: maxMass ? Number(maxMass) : undefined,
         })
-        setOffset(0)
+        setOffset(0) // new filters, so back to page 1
     }
+
     return (
         <main className="explore-page">
             <h1>Explore</h1>
+
             <form className="filters" onSubmit={handleApply}>
                 <label>
                     Min temp (K)
@@ -64,6 +83,9 @@ function Explore() {
                 </label>
                 <button type="submit">Apply</button>
             </form>
+
+            {error && <p className="error">{error}</p>}
+
             <div className="pager">
                 <button onClick={() => setOffset(offset - 30)} disabled={offset === 0}>
                     Prev
@@ -73,6 +95,8 @@ function Explore() {
                     Next
                 </button>
             </div>
+
+            {planets.length === 0 && <p>No planets match those filters.</p>}
 
             {planets.map((planet) => (
                 <PlanetCard
