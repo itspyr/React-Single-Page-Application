@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import PlanetCard from '../components/PlanetCard'
-import { getPlanetsFiltered } from '../services/planetService'
+import { getPlanetsFiltered, type PlanetFilters } from '../services/planetService'
 
 type Planet = {
     name: string
@@ -12,18 +12,58 @@ type Planet = {
 function Explore() {
     const [planets, setPlanets] = useState<Planet[]>([])
     const [offset, setOffset] = useState(0)
+    const [minTemp, setMinTemp] = useState('')
+    const [maxTemp, setMaxTemp] = useState('')
+    const [maxDistance, setMaxDistance] = useState('')
+    const [minMass, setMinMass] = useState('')
+    const [maxMass, setMaxMass] = useState('')
+    const [filters, setFilters] = useState<PlanetFilters>({})
 
     useEffect(() => {
         async function loadPlanets() {
-            const data = await getPlanetsFiltered({}, offset)
+            const data = await getPlanetsFiltered(filters, offset)   // ← filters, not {}
             setPlanets(data)
         }
         loadPlanets()
-    }, [offset])
+    }, [filters, offset]) // ← watch both
 
+    function handleApply(e: FormEvent) {
+        e.preventDefault()
+        setFilters({
+            min_temperature: minTemp ? Number(minTemp) : undefined,
+            max_temperature: maxTemp ? Number(maxTemp) : undefined,
+            max_distance_light_year: maxDistance ? Number(maxDistance) : undefined,
+            min_mass: minMass ? Number(minMass) : undefined,
+            max_mass: maxMass ? Number(maxMass) : undefined,
+        })
+        setOffset(0)
+    }
     return (
         <main className="explore-page">
             <h1>Explore</h1>
+            <form className="filters" onSubmit={handleApply}>
+                <label>
+                    Min temp (K)
+                    <input type="number" value={minTemp} onChange={(e) => setMinTemp(e.target.value)} />
+                </label>
+                <label>
+                    Max temp (K)
+                    <input type="number" value={maxTemp} onChange={(e) => setMaxTemp(e.target.value)} />
+                </label>
+                <label>
+                    Max distance (light years)
+                    <input type="number" value={maxDistance} onChange={(e) => setMaxDistance(e.target.value)} />
+                </label>
+                <label>
+                    Min mass (Jupiters)
+                    <input type="number" value={minMass} onChange={(e) => setMinMass(e.target.value)} />
+                </label>
+                <label>
+                    Max mass (Jupiters)
+                    <input type="number" value={maxMass} onChange={(e) => setMaxMass(e.target.value)} />
+                </label>
+                <button type="submit">Apply</button>
+            </form>
             <div className="pager">
                 <button onClick={() => setOffset(offset - 30)} disabled={offset === 0}>
                     Prev
