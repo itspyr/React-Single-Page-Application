@@ -36,6 +36,17 @@ export async function getPlanetsFiltered(filters: PlanetFilters, offset: number)
     return response.data
 }
 
+// loads several 30-planet pages at once (the API caps each call at 30)
+// pages = 3 means offsets offset, offset+30, offset+60 all fetched together
+export async function getPlanetsBatch(filters: PlanetFilters, offset: number, pages: number) {
+    const calls = []
+    for (let i = 0; i < pages; i++) {
+        calls.push(getPlanetsFiltered(filters, offset + i * 30))
+    }
+    const results = await Promise.all(calls) // wait for all the calls to finish
+    return results.flat()                    // [[30], [30], [30]] -> [90]
+}
+
 export async function searchPlanetsByName(
     planetSearchedByUser: string,
     signal?: AbortSignal
