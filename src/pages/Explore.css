@@ -230,8 +230,8 @@
     transform: rotate(18deg);
 }
 
-/* "No planets match" message */
-.explore-page > p:not(.error) {
+/* Loading / no results / API error messages */
+.explore-page > .status {
     margin: 2rem 0;
     text-align: center;
     color: #C9B5E0;
@@ -242,4 +242,119 @@
     .explore-page * {
         transition: none !important;
     }
+}
+/* ===== Title row: "Explore" + Grid/Map toggle ===== */
+.explore-page .controls-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.explore-page .controls-header h1 {
+    margin: 0;
+    margin-right: auto; /* pushes the toggle to the right */
+}
+
+/* Grid / Map pill switch */
+.explore-page .view-toggle {
+    display: flex;
+    padding: 3px;
+    border: 1px solid #6061B6;
+    border-radius: 999px;
+}
+
+.explore-page .view-toggle button,
+.explore-page .panel-toggle {
+    padding: 0.4rem 1.1rem;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #C9B5E0;
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* the view you're on */
+.explore-page .view-toggle button.active {
+    color: #FCF9EC;
+    background: #6061B6;
+}
+
+.explore-page .panel-toggle {
+    border: 1px solid rgba(201, 181, 224, 0.4);
+}
+
+/* ===== Map mode: map fills the screen, controls float on top ===== */
+.explore-page.map-mode {
+    position: relative;
+    height: calc(100vh - 64px); /* full screen under the nav bar */
+    min-height: 480px;
+    padding: 0;
+    overflow: hidden;
+    background: #03051a;
+}
+
+.map-mode .star-map {
+    position: absolute;
+    inset: 0;
+}
+
+/* filter panel floats top-left */
+.map-mode .explore-controls {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 5;
+    width: min(380px, calc(100% - 2rem));
+    max-height: calc(100% - 6rem);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 1rem 1.25rem;
+    background: rgba(0, 16, 91, 0.88);
+    border: 1px solid rgba(96, 97, 182, 0.6);
+    border-radius: 14px;
+}
+
+.map-mode .controls-header {
+    margin-bottom: 0;
+}
+
+.map-mode .controls-header h1 {
+    font-size: 1.6rem;
+}
+
+/* filters stack 2 per row inside the small panel */
+.map-mode .filters {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1rem;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+/* pager floats bottom-center */
+.map-mode .pager {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    z-index: 5;
+    margin: 0;
+    padding: 0.4rem 0.6rem;
+    background: rgba(0, 16, 91, 0.88);
+    border: 1px solid rgba(96, 97, 182, 0.6);
+    border-radius: 999px;
+}
+
+/* loading / error messages float top-right */
+.map-mode > .status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 5;
+    margin: 0;
 }
