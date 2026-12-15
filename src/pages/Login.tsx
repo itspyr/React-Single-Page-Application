@@ -34,6 +34,7 @@ function Login() {
     setConfirmPasscode('')
   }
 
+  /*  validation of user input for login form */
   function validateForm(): string | null {
     const trimmedUser = username.trim()
     if (!trimmedUser) {

@@ -9,6 +9,7 @@ function Search() {
         navigate(`/results?name=${encodeURIComponent(query)}`)
     }
 
+    /* background layout for search page */
     return (
         <main className="search-page">
             <div className="shooting-stars" aria-hidden="true">
