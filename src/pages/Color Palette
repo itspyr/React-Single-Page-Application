@@ -1,0 +1,6 @@
+#00105B  navy | nav bar, dropdowns, dark panels
+#6061B6  periwinkle | buttons, borders, accents (no small text on navy, too low contrast)
+#C9B5E0  lavender | taglines, labels, secondary text
+#FCF9EC  cream | main text, headings
+rgba(96, 97, 182, 0.15) | see-through periwinkle for cards / input backgrounds
+#000 black | page backgrounds (search, explore)
