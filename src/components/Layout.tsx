@@ -4,16 +4,43 @@ import TravelExplore from '@mui/icons-material/TravelExplore'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 import {Explore} from "@mui/icons-material";
 import {CompareArrows} from '@mui/icons-material'
+import { useEffect, useRef } from 'react'
 
 
 function Layout() {
     const { user, isAuthenticated, logout } = useAuth()
     const navigate = useNavigate()
+    const menuRef = useRef<HTMLDetailsElement>(null)
+    useEffect(() => {
+        // click anywhere outside the menu closes it
+        function handleClickOutside(e: MouseEvent) {
+            const menu = menuRef.current
+            if (menu && menu.open && !menu.contains(e.target as Node)) {
+                menu.open = false
+            }
+        }
+
+        // Escape key closes it
+        function handleEscape(e: KeyboardEvent) {
+            if (e.key === 'Escape' && menuRef.current) menuRef.current.open = false
+        }
+
+        document.addEventListener('mousedown', handleClickOutside)
+        document.addEventListener('keydown', handleEscape)
+
+        // remove both listeners when the nav goes away
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside)
+            document.removeEventListener('keydown', handleEscape)
+        }
+    }, [])
+
 
     function handleLogout() {
         logout()
         navigate('/login')
     }
+
     return (
         <>
             <nav
@@ -43,7 +70,8 @@ function Layout() {
                                 <CompareArrows sx={{ color: '#FCF9EC' }} />
                             </Link>
 
-                            <details style={{ position: 'relative' }}>
+                            <details ref={menuRef} style={{ position: 'relative' }}>
+
                                 <summary style={{ display: 'flex', cursor: 'pointer' }}>
                                     <AccountCircleIcon sx={{ color: '#FCF9EC' }} />
                                 </summary>
