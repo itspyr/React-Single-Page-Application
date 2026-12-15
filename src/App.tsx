@@ -5,7 +5,6 @@ import Search from './pages/Search'
 import Login from './pages/Login'
 import ProfilePage from "./pages/Profile";
 import Compare from './pages/Compare'
-import ProfilePage from "./pages/Profile"
 import Explore from './pages/Explore'
 
 function App() {
