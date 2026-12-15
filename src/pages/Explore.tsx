@@ -8,6 +8,8 @@ type Planet = {
     name: string
     temperature: number
     distance_light_year: number
+    mass?: number
+    radius?: number
 }
 
 function Explore() {
@@ -113,6 +115,8 @@ function Explore() {
                             name={planet.name}
                             temperature={planet.temperature}
                             distanceLightYears={planet.distance_light_year}
+                            mass={planet.mass}
+                            radius={planet.radius}
                         />
                     </div>
                 ))}
