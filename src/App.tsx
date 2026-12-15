@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Search from './pages/Search'
 import Login from './pages/Login'
 import ProfilePage from "./pages/Profile";
+import Compare from './pages/Compare'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
             <Route path="profile" element={<ProfilePage />} />
             <Route path="/" element={<Search />} />
             <Route path="/search" element={<Search />} />
+            <Route path="/compare" element={<Compare />} />
         </Route>
       </Route>
     </Routes>

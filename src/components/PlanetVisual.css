@@ -1,0 +1,103 @@
+.planet-visual-box {
+  position: relative;
+  height: 220px;
+  border-radius: 14px;
+  border: 1px solid rgba(96, 97, 182, 0.55);
+  background-color: rgba(0, 16, 91, 0.45);
+  background-image:
+    radial-gradient(rgba(201, 181, 224, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(0, 16, 91, 0.75) 0%, rgba(2, 4, 20, 0.9) 100%);
+  background-size: 28px 28px, 100% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, background-color 0.25s;
+}
+
+.compare-card-slot:hover .planet-visual-box {
+  transform: translateY(-3px);
+  border-color: #C9B5E0;
+}
+
+.planet-visual-box.is-empty {
+  color: #FCF9EC;
+  gap: 0.45rem;
+}
+
+.planet-visual-placeholder-orbit {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px dashed rgba(201, 181, 224, 0.45);
+  margin-bottom: 0.35rem;
+}
+
+.planet-visual-placeholder-text {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #FCF9EC;
+}
+
+.planet-visual-box.is-empty span {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #C9B5E0;
+}
+
+.planet-visual-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.planet-visual-orbit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planet-visual-sphere {
+  border-radius: 50%;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.planet-visual-sphere.purple {
+  background: radial-gradient(circle at 30% 30%, #C9B5E0, #6061B6 60%, #00105B);
+}
+
+.planet-visual-sphere.sand {
+  background: radial-gradient(circle at 30% 30%, #FCF9EC, #c9a77a 55%, #5a3d1e);
+}
+
+.planet-visual-sphere.blue {
+  background: radial-gradient(circle at 30% 30%, #b8f0ff, #3f8fb3 55%, #0a2a4a);
+}
+
+.planet-visual-sphere.red {
+  background: radial-gradient(circle at 30% 30%, #ffd0c2, #d0605a 55%, #4a1414);
+}
+
+.planet-visual-ring {
+  position: absolute;
+  border: 2px solid rgba(201, 181, 224, 0.6);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  transition: transform 0.4s;
+  pointer-events: none;
+}
+
+.compare-card-slot:hover .planet-visual-ring {
+  transform: rotate(18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-visual-box,
+  .planet-visual-sphere,
+  .planet-visual-ring {
+    transition: none !important;
+  }
+}
