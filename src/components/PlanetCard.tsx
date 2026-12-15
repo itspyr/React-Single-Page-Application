@@ -6,13 +6,24 @@ import { describePlanet, getKeyStats } from '../utils/planetFormat'
 import './PlanetCard.css'
 
 type PlanetCardProps = {
-    planet: Planet
+    name: string
+    temperature: number | null
+    distanceLightYears: number | null
+    mass?: number | null
+    radius?: number | null
 }
 
-// One search result: picture on the left, name, description and four stats on the right,
-// and an arrow in the corner that opens the planet's detail page.
-function PlanetCard({ planet }: PlanetCardProps) {
-    const location = useLocation()
+function PlanetCard({name, temperature, distanceLightYears, mass, radius}: PlanetCardProps) {
+    const size = radius && radius > 0 ? Math.round(18 + Math.min(radius, 1.5) * 10) : 24
+    const showRing = (mass ?? 0) >= 0.05 || (radius ?? 0) >= 0.3
+
+    let color = 'purple'
+    if (temperature != null) {
+        if (temperature < 150) color = 'blue'
+        else if (temperature <= 250) color = 'purple'
+        else if (temperature <= 400) color = 'sand'
+        else color = 'red'
+    }
 
     return (
         <article className="planet-card">

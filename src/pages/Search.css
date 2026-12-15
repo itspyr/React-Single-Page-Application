@@ -164,4 +164,48 @@
 /* highlight - the one under the mouse */
 .search-page .suggestions li:hover {
     background: rgba(96, 97, 182, 0.3);
+
+
+}
+/* Shooting stars container: covers the whole page, behind everything */
+/* (needs .search-page > in front so it beats the "> * relative" rule above) */
+.search-page > .shooting-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;          /* hide stars once they fly off the page */
+    pointer-events: none;      /* clicks go through to the search bar */
+}
+
+/* One shooting star: a thin line, bright on the left (head), fading right (tail) */
+.shooting-star {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #fff, rgba(201, 181, 224, 0.6) 30%, transparent);
+    opacity: 0;                /* invisible until its animation fires */
+    animation: shoot 7s linear infinite;
+}
+
+/* each star starts in a different spot, at a different time */
+.shooting-star:nth-child(1) { top: 10%; left: 80%; animation-delay: 0s; }
+.shooting-star:nth-child(2) { top: 30%; left: 95%; animation-delay: 2.5s; }
+.shooting-star:nth-child(3) { top: 5%;  left: 55%; animation-delay: 4.8s; }
+.shooting-star:nth-child(4) { top: 45%; left: 70%; animation-delay: 6.1s; }
+
+/* the streak: fly down-left fast, fade out, then wait for the rest of the 7s */
+@keyframes shoot {
+    0%   { opacity: 0; transform: rotate(-31deg) translateX(0); }
+    2%   { opacity: 1; }
+    12%  { opacity: 0; transform: rotate(-31deg) translateX(-700px); }
+    100% { opacity: 0; transform: rotate(-31deg) translateX(-700px); }
+}
+
+/* no movement for people who turned off animations in their settings */
+@media (prefers-reduced-motion: reduce) {
+    .shooting-star { display: none; }
+}
+.search-page .search-error {
+    margin-top: 0.75rem;
+    color: #ffb3c7;
 }

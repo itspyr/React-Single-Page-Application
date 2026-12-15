@@ -1,0 +1,120 @@
+/* Star map view on the Explore page (tyler) */
+
+/* the map fills whatever box it's put in */
+.star-map {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #03051a; /* almost-black navy space */
+}
+
+.star-map svg {
+    display: block;
+}
+
+/* tiny background stars */
+.star-map .bg-star {
+    fill: #ffffff;
+}
+
+/* dashed distance rings + their labels */
+.star-map .ring {
+    fill: none;
+    stroke: #6061B6;
+    stroke-opacity: 0.35;
+    stroke-dasharray: 3 6;
+}
+
+.star-map .ring-label {
+    fill: #C9B5E0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+}
+
+/* Earth in the middle */
+.star-map .earth {
+    fill: #3f8fd1;
+}
+
+.star-map .earth-land {
+    fill: #7fc39a;
+}
+
+.star-map .earth-label {
+    fill: #FCF9EC;
+    font-size: 12px;
+    text-anchor: middle;
+}
+
+/* the planets */
+.star-map .planet {
+    cursor: pointer;
+    transition: r 0.2s; /* smooth grow on hover */
+    outline: none;
+}
+
+.star-map .planet:focus-visible {
+    stroke: #FCF9EC;
+    stroke-width: 2;
+}
+
+/* line from Earth to the hovered planet */
+.star-map .reach-line {
+    stroke: #C9B5E0;
+    stroke-width: 1;
+    stroke-dasharray: 2 4;
+    opacity: 0.7;
+}
+
+/* hover card */
+.star-map .map-card {
+    position: absolute;
+    width: 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0.75rem 1rem;
+    background: #00105B;
+    border: 1px solid #6061B6;
+    border-radius: 12px;
+    color: #FCF9EC;
+    text-align: left;
+    pointer-events: none; /* mouse goes straight through to the map */
+    z-index: 3;
+}
+
+.star-map .map-card strong {
+    font-size: 1rem;
+}
+
+.star-map .map-tag {
+    align-self: flex-start;
+    margin: 4px 0 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #6061B6;
+    font-size: 0.7rem;
+}
+
+.star-map .map-row {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #C9B5E0;
+}
+
+.star-map .map-hint {
+    margin-top: 6px;
+    font-size: 0.75rem;
+}
+
+/* "x planets hidden" note, bottom right */
+.star-map .map-note {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    margin: 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.7rem;
+    color: #C9B5E0;
+}
