@@ -66,19 +66,28 @@ function Layout() {
                                     }}
                                 >
                                     <span>Signed in as {user?.username}</span>
-                                    <Link to="/profile" style={{ color: '#FCF9EC', textDecoration: 'none' }}>
+                                    <Link to="/profile" style={{
+                                        padding: '0.4rem 0.9rem',
+                                        borderRadius: '6px',
+                                        border: '1px solid #C9B5E0',
+                                        backgroundColor: '#00105B',
+                                        color: '#FCF9EC',
+                                        textDecoration: 'none',
+                                        textAlign: 'center',
+                                    }}>
                                         Profile
                                     </Link>
                                     <button
                                         type="button"
                                         onClick={handleLogout}
                                         style={{
-                                            padding: 0,
-                                            border: 'none',
-                                            background: 'none',
+                                            padding: '0.4rem 0.9rem',
+                                            borderRadius: '6px',
+                                            border: '1px solid #C9B5E0',
+                                            backgroundColor: '#00105B',
                                             color: '#FCF9EC',
                                             font: 'inherit',
-                                            textAlign: 'left',
+                                            textAlign: 'center',
                                             cursor: 'pointer',
                                         }}
                                     >
