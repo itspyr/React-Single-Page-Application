@@ -2,6 +2,7 @@ import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import SearchIcon from '@mui/icons-material/Search'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle'
+import {Explore} from "@mui/icons-material";
 
 function Layout() {
   const { user, isAuthenticated, logout } = useAuth()
@@ -37,8 +38,10 @@ function Layout() {
                 <Link to="/profile" style={{ display: 'flex' }}>
                     <AccountCircleIcon sx={{ color: '#FCF9EC' }} />
                 </Link>
+                <Link to="/explore" style={{ display: 'flex' }}>
+                    <Explore sx={{ color: '#FCF9EC' }} />
+                </Link>
 
-              <span style={{ color: '#C9B5E0' }}>Signed in as {user?.username}</span>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -53,6 +56,8 @@ function Layout() {
               >
                 Logout
               </button>
+                <span style={{ color: '#C9B5E0' }}>Signed in as {user?.username}</span>
+
             </>
           ) : (
             <Link to="/login" style={{ color: '#C9B5E0', textDecoration: 'none' }}>
