@@ -3,6 +3,8 @@ import { useAuth } from '../hooks/useAuth'
 import SearchIcon from '@mui/icons-material/Search'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle'
 import {Explore} from "@mui/icons-material";
+import {CompareArrows} from '@mui/icons-material'
+
 
 function Layout() {
   const { user, isAuthenticated, logout } = useAuth()
@@ -40,6 +42,9 @@ function Layout() {
                 </Link>
                 <Link to="/explore" style={{ display: 'flex' }}>
                     <Explore sx={{ color: '#FCF9EC' }} />
+                </Link>
+                <Link to="/compare" style={{ display: 'flex' }}>
+                    <CompareArrows sx={{ color: '#FCF9EC' }} />
                 </Link>
 
               <button
