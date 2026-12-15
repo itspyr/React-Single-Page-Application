@@ -1,5 +1,5 @@
-/* ===== Explore page (tyler) ===== */
-/* look: star-chart / catalog. dotted "graph paper" sky, instrument-style filters,
+/* Explore page (tyler) */
+/* look: star-chart / catalog. dotted "graph paper" sky style, instrument-style filters,
    cards with a little planet + orbit ring in the corner */
 
 .explore-page {
@@ -17,7 +17,7 @@
     background-size: 28px 28px, 100% 100%;
 }
 
-/* ===== Title ===== */
+/* Title */
 .explore-page h1 {
     margin: 0 0 1.75rem;
     font-size: clamp(2.5rem, 6vw, 4rem);  /* scales with screen width, between 2.5rem and 4rem */
@@ -26,7 +26,7 @@
 }
 
 
-/* ===== Filter panel ===== */
+/* Filter panel */
 .explore-page .filters {
     display: grid;
     /* as many 160px+ columns as fit, so it wraps on its own on small screens */
@@ -87,7 +87,7 @@
     transform: translateY(-1px);
 }
 
-/* ===== Error message ===== */
+/* Error message */
 .explore-page .error {
     margin: 1rem 0 0;
     padding: 0.6rem 1rem;
@@ -97,7 +97,7 @@
     border-radius: 4px;
 }
 
-/* ===== Prev / page number / Next ===== */
+/* Prev / page number / Next */
 .explore-page .pager {
     display: flex;
     align-items: center;
@@ -137,7 +137,7 @@
     cursor: default;
 }
 
-/* ===== Card grid ===== */
+/* Card grid */
 .explore-page .planet-grid {
     display: grid;
     /* as many 220px+ cards per row as fit: ~4 on desktop, 1 on a phone */
@@ -149,7 +149,7 @@
     cursor: pointer;
 }
 
-/* ===== Each card ===== */
+/* Each card */
 .explore-page .planet-card {
     position: relative;          /* so the little planet can sit in the corner */
     overflow: hidden;            /* clip the orbit ring at the card's edge */
