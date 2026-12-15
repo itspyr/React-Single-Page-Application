@@ -1,6 +1,8 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import PlanetCard from '../components/PlanetCard'
 import { getPlanetsFiltered, type PlanetFilters } from '../services/planetService'
+import { useNavigate } from 'react-router-dom'
+import './Explore.css'
 
 type Planet = {
     name: string
@@ -11,6 +13,7 @@ type Planet = {
 function Explore() {
     const [planets, setPlanets] = useState<Planet[]>([])
     const [offset, setOffset] = useState(0)
+    const navigate = useNavigate()
 
     // what's typed in each filter box
     const [minTemp, setMinTemp] = useState('')
@@ -98,14 +101,22 @@ function Explore() {
 
             {planets.length === 0 && <p>No planets match those filters.</p>}
 
-            {planets.map((planet) => (
-                <PlanetCard
-                    key={planet.name}
-                    name={planet.name}
-                    temperature={planet.temperature}
-                    distanceLightYears={planet.distance_light_year}
-                />
-            ))}
+            {/* grid container so the CSS can lay cards out in rows */}
+            <div className="planet-grid">
+                {planets.map((planet) => (
+                    <div
+                        key={planet.name}
+                        className="card-link"
+                        onClick={() => navigate(`/results?name=${encodeURIComponent(planet.name)}`)}
+                    >
+                        <PlanetCard
+                            name={planet.name}
+                            temperature={planet.temperature}
+                            distanceLightYears={planet.distance_light_year}
+                        />
+                    </div>
+                ))}
+            </div>
         </main>
     )
 }
