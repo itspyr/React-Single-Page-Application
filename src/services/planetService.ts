@@ -1,7 +1,6 @@
 import axios from 'axios'
 import type { Planet } from '../types/planet'
 
-
 // // async means waiting is involved as API calls take time
 // async function getPlanetByName(name: string) {
 //     // sending a GET request to the URL provided then storing in 'response'
@@ -15,9 +14,23 @@ import type { Planet } from '../types/planet'
 //     return response.data
 // }
 
-export async function getPlanets() {
+
+export type PlanetFilters = {
+    min_temperature?: number
+    max_temperature?: number
+    max_distance_light_year?: number
+    min_mass?: number
+    max_mass?: number
+}
+
+
+export async function getPlanetsFiltered(filters: PlanetFilters, offset: number) {
     const response = await axios.get('https://api.api-ninjas.com/v1/planets', {
-        params: {max_temperature: 200},
+        params: {
+            min_distance_light_year: 0, // always sent, matches every planet (API needs at least 1 filter)
+            ...filters, // drop in whatever filters the user picked
+            offset: offset, // which page
+        },
         headers: {'X-Api-Key': import.meta.env.VITE_API_KEY},
     })
     return response.data

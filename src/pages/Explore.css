@@ -1,0 +1,255 @@
+/* ===== Explore page (tyler) ===== */
+/* look: star-chart / catalog. dotted "graph paper" sky, instrument-style filters,
+   cards with a little planet + orbit ring in the corner */
+
+.explore-page {
+    min-height: calc(100vh - 64px);
+    padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem;
+    box-sizing: border-box;
+    text-align: left;
+    color: #FCF9EC;
+
+    /* navy at the top fading to near-black, with a faint dot grid on top (like a star chart) */
+    background-color: #000;
+    background-image:
+            radial-gradient(rgba(201, 181, 224, 0.12) 1px, transparent 1px),
+            linear-gradient(180deg, #00105B 0%, #020414 55%, #000 100%);
+    background-size: 28px 28px, 100% 100%;
+}
+
+/* ===== Title ===== */
+.explore-page h1 {
+    margin: 0 0 1.75rem;
+    font-size: clamp(2.5rem, 6vw, 4rem);  /* scales with screen width, between 2.5rem and 4rem */
+    letter-spacing: 1px;
+    color: #FCF9EC;
+}
+
+/* short periwinkle bar under the title */
+.explore-page h1::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 0.6rem;
+    border-radius: 2px;
+    background: #6061B6;
+}
+
+/* ===== Filter panel ===== */
+.explore-page .filters {
+    display: grid;
+    /* as many 160px+ columns as fit, so it wraps on its own on small screens */
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.25rem 1.5rem;
+    align-items: end;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(96, 97, 182, 0.6);
+    border-radius: 14px;
+    background: rgba(0, 16, 91, 0.45);   /* see-through navy */
+}
+
+/* label text: small, uppercase, monospace, like a readout on an instrument */
+.explore-page .filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #C9B5E0;
+}
+
+/* inputs: just an underline, no box */
+.explore-page .filters input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.35rem 0;
+    font-size: 1.05rem;
+    color: #FCF9EC;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(201, 181, 224, 0.35);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.explore-page .filters input:focus {
+    border-bottom-color: #C9B5E0;
+}
+
+/* Apply button */
+.explore-page .filters button {
+    padding: 0.7rem 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #FCF9EC;
+    background: #6061B6;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.explore-page .filters button:hover {
+    background: #7778d0;
+    transform: translateY(-1px);
+}
+
+/* ===== Error message ===== */
+.explore-page .error {
+    margin: 1rem 0 0;
+    padding: 0.6rem 1rem;
+    color: #ffb3c7;
+    background: rgba(255, 120, 160, 0.08);
+    border-left: 3px solid #ffb3c7;
+    border-radius: 4px;
+}
+
+/* ===== Prev / page number / Next ===== */
+.explore-page .pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0 1.5rem;
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.explore-page .pager span {
+    min-width: 6rem;
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C9B5E0;
+}
+
+.explore-page .pager button {
+    padding: 0.45rem 1.1rem;
+    font-family: inherit;
+    color: #FCF9EC;
+    background: transparent;
+    border: 1px solid #6061B6;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.explore-page .pager button:hover:not(:disabled) {
+    background: rgba(96, 97, 182, 0.35);
+}
+
+/* grayed out when you can't go that way */
+.explore-page .pager button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* ===== Card grid ===== */
+.explore-page .planet-grid {
+    display: grid;
+    /* as many 220px+ cards per row as fit: ~4 on desktop, 1 on a phone */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.explore-page .card-link {
+    cursor: pointer;
+}
+
+/* ===== Each card ===== */
+.explore-page .planet-card {
+    position: relative;          /* so the little planet can sit in the corner */
+    overflow: hidden;            /* clip the orbit ring at the card's edge */
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.25rem 1.25rem 1.1rem;
+    border: 1px solid rgba(96, 97, 182, 0.45);
+    border-radius: 14px;
+    background: rgba(96, 97, 182, 0.1);
+    transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.explore-page .card-link:hover .planet-card {
+    transform: translateY(-4px);
+    border-color: #C9B5E0;
+    background: rgba(96, 97, 182, 0.18);
+}
+
+/* planet name: leaves room on the right for the little planet */
+.explore-page .planet-card h2 {
+    margin: 0 0 0.9rem;
+    padding-right: 3.5rem;
+    font-size: 1.15rem;
+    color: #FCF9EC;
+}
+
+/* temp + distance lines */
+.explore-page .planet-card p {
+    margin: 0.2rem 0 0;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.8rem;
+    color: #C9B5E0;
+}
+
+/* planet icon in the top-right corner */
+.explore-page .planet-icon {
+    position: absolute;
+    top: 0.95rem;
+    right: 0.95rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.explore-page .planet-dot {
+    border-radius: 50%;
+}
+
+.explore-page .planet-dot.purple {
+    background: radial-gradient(circle at 30% 30%, #C9B5E0, #6061B6 60%, #00105B);
+}
+
+.explore-page .planet-dot.sand {
+    background: radial-gradient(circle at 30% 30%, #FCF9EC, #c9a77a 55%, #5a3d1e);
+}
+
+.explore-page .planet-dot.blue {
+    background: radial-gradient(circle at 30% 30%, #b8f0ff, #3f8fb3 55%, #0a2a4a);
+}
+
+.explore-page .planet-dot.red {
+    background: radial-gradient(circle at 30% 30%, #ffd0c2, #d0605a 55%, #4a1414);
+}
+
+/* orbit ring for heavier/larger planets */
+.explore-page .planet-ring {
+    position: absolute;
+    border: 1.5px solid rgba(201, 181, 224, 0.6);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    transition: transform 0.4s;
+}
+
+.explore-page .card-link:hover .planet-ring {
+    transform: rotate(18deg);
+}
+
+/* "No planets match" message */
+.explore-page > p:not(.error) {
+    margin: 2rem 0;
+    text-align: center;
+    color: #C9B5E0;
+}
+
+/* people who turn off animations in their OS settings get no movement */
+@media (prefers-reduced-motion: reduce) {
+    .explore-page * {
+        transition: none !important;
+    }
+}
