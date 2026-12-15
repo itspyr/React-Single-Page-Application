@@ -1,5 +1,11 @@
 import axios from 'axios'
+import type { Planet } from '../types/planet'
 
+const PLANETS_URL = 'https://api.api-ninjas.com/v1/planets'
+
+function apiHeaders() {
+    return { 'X-Api-Key': import.meta.env.VITE_API_KEY }
+}
 
 // // async means waiting is involved as API calls take time
 // async function getPlanetByName(name: string) {
@@ -14,18 +20,26 @@ import axios from 'axios'
 //     return response.data
 // }
 
-export async function getPlanets() {
-    const response = await axios.get('https://api.api-ninjas.com/v1/planets', {
-        params: {max_temperature: 200},
-        headers: {'X-Api-Key': import.meta.env.VITE_API_KEY},
+export async function getPlanets(): Promise<Planet[]> {
+    const response = await axios.get<Planet[]>(PLANETS_URL, {
+        params: { max_temperature: 200 },
+        headers: apiHeaders(),
     })
     return response.data
 }
 
-export async function searchPlanetsByName(planetSearchedByUser: string) {
-    const response = await axios.get('https://api.api-ninjas.com/v1/planets', {
-        params: {name: planetSearchedByUser},
-        headers: {'X-Api-Key': import.meta.env.VITE_API_KEY},
+export async function searchPlanetsByName(planetSearchedByUser: string): Promise<Planet[]> {
+    const response = await axios.get<Planet[]>(PLANETS_URL, {
+        params: { name: planetSearchedByUser },
+        headers: apiHeaders(),
     })
     return response.data
+}
+
+//Added for results page
+// returns the one planet with exactly this name, or null if there isn't one
+export async function getPlanetByName(name: string): Promise<Planet | null> {
+    const planets = await searchPlanetsByName(name)
+    const exact = planets.find((planet) => planet.name.toLowerCase() === name.toLowerCase())
+    return exact ?? null
 }

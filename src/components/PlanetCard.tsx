@@ -1,20 +1,48 @@
+import { Link, useLocation } from 'react-router-dom'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import PlanetVisual from './PlanetVisual'
+import type { Planet } from '../types/planet'
+import { describePlanet, getKeyStats } from '../utils/planetFormat'
+import './PlanetCard.css'
+
 type PlanetCardProps = {
-    name: string
-    temperature: number
-    distanceLightYears: number
+    planet: Planet
 }
 
-// calls component with one argument: an object holding all of the props
-function PlanetCard({name, temperature, distanceLightYears}: PlanetCardProps) { // : PlanetCardProps type annotation
-                                                                                            // says this arg matches prop shape (cant miss a prop)
+// One search result: picture on the left, name, description and four stats on the right,
+// and an arrow in the corner that opens the planet's detail page.
+function PlanetCard({ planet }: PlanetCardProps) {
+    const location = useLocation()
+
     return (
-        <div className="planet-card"> {/* sets CSS class so you can style it later */}
-            <h2>{name}</h2> {/* {} means switch to JS */}
-            <p>Temp: {temperature} K</p> {/* K is Kelvin, the unit the API uses */}
-            <p>Distance: {distanceLightYears} light years</p>
-        </div>
+        <article className="planet-card">
+            <PlanetVisual temperature={planet.temperature} />
+
+            <div className="planet-card-body">
+                <h2 className="planet-card-name">{planet.name}</h2>
+                <p className="planet-card-description">{describePlanet(planet)}</p>
+
+                <dl className="planet-card-stats">
+                    {getKeyStats(planet).map((stat) => (
+                        <div key={stat.label}>
+                            <dt>{stat.label}</dt>
+                            <dd>{stat.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+
+            <Link
+                to={`/planets/${encodeURIComponent(planet.name)}`}
+                // remembers this results page so the detail page can link back to it
+                state={{ from: location.pathname + location.search }}
+                className="planet-card-link"
+                aria-label={`View details for ${planet.name}`}
+            >
+                <ArrowForwardIcon />
+            </Link>
+        </article>
     )
 }
 
-// makes component importable from other files
 export default PlanetCard
