@@ -24,7 +24,7 @@ function Explore() {
     const [minMass, setMinMass] = useState('')
     const [maxMass, setMaxMass] = useState('')
 
-    // filters actually applied (only changes on Apply)
+    // filters actually applied (only changes on Apply button clicked)
     const [filters, setFilters] = useState<PlanetFilters>({})
     const [error, setError] = useState('')
 

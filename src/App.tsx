@@ -7,6 +7,7 @@ import ProfilePage from "./pages/Profile";
 import Compare from './pages/Compare'
 import Explore from './pages/Explore'
 
+/* routing pages setup */
 function App() {
   return (
     <Routes>
