@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import type { Planet } from '../types/planet'
+import { planetPath } from '../utils/navigation'
 
 type CompareTableProps = {
   planetA: Planet | null
   planetB: Planet | null
   getClassification: (planet: Planet) => string
+  fromUrl: string // this comparison's URL, so the planet page can link back to it
 }
 
 type MetricRow = {
@@ -26,7 +28,7 @@ function formatTemp(kelvin: number | null) {
   return `${formatNum(kelvin, 1)} K (${Math.round(kelvin - 273.15)} °C)`
 }
 
-function CompareTable({ planetA, planetB, getClassification }: CompareTableProps) {
+function CompareTable({ planetA, planetB, getClassification, fromUrl }: CompareTableProps) {
   const rows: MetricRow[] = [
     {
       label: 'Classification',
@@ -80,7 +82,7 @@ function CompareTable({ planetA, planetB, getClassification }: CompareTableProps
   function renderHeader(planet: Planet | null, fallback: string) {
     if (!planet) return fallback
     return (
-      <Link to={`/results?name=${encodeURIComponent(planet.name)}`} className="compare-table-link">
+      <Link to={planetPath(planet.name)} state={{ from: fromUrl }} className="compare-table-link">
         {planet.name}
       </Link>
     )

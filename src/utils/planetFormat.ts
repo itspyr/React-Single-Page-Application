@@ -90,3 +90,22 @@ export function getPlanetColors(temperature: number | null | undefined): { light
     const hue = Math.round(220 - heat * 200)
     return { light: `hsl(${hue} 60% 70%)`, dark: `hsl(${hue} 55% 25%)` }
 }
+
+// ===== Search rules (one place, used by the dropdown AND the results list) =====
+
+// 1 letter   -> names that CONTAIN it    ("e" matches "Kepler-22 b" and "Earth")
+// 2+ letters -> names that START WITH it ("ke" matches "Kepler-22 b", not "Ross 128 b")
+// capital letters don't matter
+export function matchPlanets(planets: Planet[], query: string): Planet[] {
+    const q = query.trim().toLowerCase()
+    if (!q) return []
+    return planets.filter((planet) => {
+        const name = planet.name.toLowerCase()
+        return q.length === 1 ? name.includes(q) : name.startsWith(q)
+    })
+}
+
+// true when the search is this planet's full name ("mars" = "Mars")
+export function isExactMatch(planet: Planet, query: string): boolean {
+    return planet.name.toLowerCase() === query.trim().toLowerCase()
+}
