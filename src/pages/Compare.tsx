@@ -13,7 +13,7 @@ export type CompareProps = {
   initialPlanetB?: string
   getPlanetImage?: (planet: Planet) => string | undefined
 }
-
+// Returns a string describing the planet's temperature and size classification.
 function getClassification(planet: Planet): string {
   let temp = 'Unknown Temp'
   if (planet.temperature != null) {
@@ -52,7 +52,7 @@ function Compare({
   const [loadingB, setLoadingB] = useState(false)
   const [errorA, setErrorA] = useState('')
   const [errorB, setErrorB] = useState('')
-
+// loads a planet into slot and prevents loading the same planet into both slots
   async function loadSlot(slot: 'a' | 'b', query: string) {
     const trimmed = query.trim()
     const setLoading = slot === 'a' ? setLoadingA : setLoadingB
@@ -92,7 +92,7 @@ function Compare({
       setLoading(false)
     }
   }
-
+// loads initial planets from query params if present
   useEffect(() => {
     const paramA = searchParams.get('p1') || initialPlanetA
     const paramB = searchParams.get('p2') || initialPlanetB
@@ -127,7 +127,7 @@ function Compare({
       controller.abort()
     }
   }, [initialPlanetA, initialPlanetB, searchParams])
-
+// render either a selected planet card with a clear button or an empty placeholder
   function renderCard(
     planet: Planet | null,
     label: string,
@@ -179,7 +179,7 @@ function Compare({
         <p className="compare-subtitle">
           Pick any two planets to compare their stats side by side.
         </p>
-
+{/* search bar */}
         <section className="compare-search-row">
           <div className="compare-search-slot">
             <SearchBar
@@ -205,7 +205,7 @@ function Compare({
             {errorB && <p className="compare-error">{errorB}</p>}
           </div>
         </section>
-
+{/* visual preview cards */}
         <section className="compare-cards-grid">
           {renderCard(planetA, 'Planet 1', () => {
             setPlanetA(null)
@@ -216,7 +216,7 @@ function Compare({
             setErrorB('')
           })}
         </section>
-
+{/* statistics comparison table */}
         <CompareTable
           planetA={planetA}
           planetB={planetB}
