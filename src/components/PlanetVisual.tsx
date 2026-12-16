@@ -26,16 +26,20 @@ function PlanetVisual({ planet, slotLabel, imageUrl }: PlanetVisualProps) {
     )
   }
 
+  // Scale radius for a visible sphere, capped to prevent extreme planet sizes.
   const size = planet.radius && planet.radius > 0
     ? Math.round(68 + Math.min(planet.radius, 1.5) * 44)
     : 86
 
+  // Give more massive planets a stronger glow, with the effect also capped.
   const glow = planet.mass && planet.mass > 0
     ? Math.round(18 + Math.min(planet.mass, 2) * 14)
     : 20
 
+  // Only larger or heavier planets get a ring, while keeping the visual compact.
   const showRing = (planet.mass ?? 0) >= 0.05 || (planet.radius ?? 0) >= 0.3
 
+  // Maps temperature to colors
   let color = 'grey'
   if (planet.temperature != null) {
     if (planet.temperature < 150) color = 'blue'

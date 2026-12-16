@@ -6,6 +6,7 @@ function ProtectedRoute() {
   const location = useLocation()
 
   if (!isAuthenticated) {
+    // Save the requested route so login can send the user back there.
     return <Navigate to="/login" replace state={{ from: location }} />
   }
 
