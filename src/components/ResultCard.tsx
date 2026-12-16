@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import PlanetSphere from './PlanetSphere'
 import type { Planet } from '../types/planet'
+import { planetPath } from '../utils/navigation'
 import { describePlanet, getKeyStats } from '../utils/planetFormat'
 import './ResultCard.css'
 
@@ -33,7 +34,7 @@ function ResultCard({ planet }: ResultCardProps) {
             </div>
 
             <Link
-                to={`/planets/${encodeURIComponent(planet.name)}`}
+                to={planetPath(planet.name)}
                 // remembers this results page so the detail page can link back to it
                 state={{ from: location.pathname + location.search }}
                 className="result-card-link"

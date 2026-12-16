@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import CircularProgress from '@mui/material/CircularProgress'
 import PlanetSphere from '../components/PlanetSphere'
-import { getPlanetByName } from '../services/planetService'
+import { findPlanetByName } from '../services/planetService'
 import { getApiErrorMessage } from '../services/apiErrors'
 import { describePlanet, getAllStats } from '../utils/planetFormat'
 import type { Planet } from '../types/planet'
+import { backLabelFor, getFrom } from '../utils/navigation'
 import './Search.css'
 import './Results.css'       // loading / error message styles
 import './PlanetDetail.css'
@@ -21,8 +22,10 @@ type DetailResult = {
 function PlanetDetail() {
     const { name = '' } = useParams()         // the planet name from the URL
     const location = useLocation()
-    // results page passes its URL along, so "Back" returns to the same search
-    const backTo = (location.state as { from?: string } | null)?.from ?? '/search'
+    // whoever sent us here passes their URL along, so "Back" returns there
+    // (opened the link directly? falls back to the search page)
+    const backTo = getFrom(location.state)
+    const backLabel = backLabelFor(backTo) // "Back to compare", "Back to explore", ...
 
     const [attempt, setAttempt] = useState(0) // goes up when the user presses "Try again"
     const [result, setResult] = useState<DetailResult | null>(null)
@@ -32,7 +35,7 @@ function PlanetDetail() {
         if (!name) return
         const controller = new AbortController() // cancels the request if the user leaves
 
-        getPlanetByName(name, controller.signal)
+        findPlanetByName(name, controller.signal, true) // true = exact name only
             .then((planet) => setResult({ key: requestKey, planet, error: null }))
             .catch((err: unknown) => {
                 if (!controller.signal.aborted) {
@@ -50,7 +53,7 @@ function PlanetDetail() {
     return (
         <main className="search-page detail-page">
             <div className="detail-inner">
-                <Link to={backTo} className="detail-back">← Back to results</Link>
+                <Link to={backTo} className="detail-back">← {backLabel}</Link>
 
                 {isLoading && (
                     <div className="results-status" aria-live="polite">
