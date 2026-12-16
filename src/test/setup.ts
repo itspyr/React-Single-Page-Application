@@ -9,3 +9,10 @@ import { cleanup } from '@testing-library/react'
 afterEach(() => {
     cleanup()
 })
+
+if (!window.crypto?.subtle && globalThis.crypto?.subtle) {
+    Object.defineProperty(window, 'crypto', {
+        value: globalThis.crypto,
+        configurable: true,
+    })
+}
