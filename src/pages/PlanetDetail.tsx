@@ -84,7 +84,7 @@ function PlanetDetail() {
 
                 {current?.planet && (
                     <article className="detail-card">
-                        <PlanetSphere temperature={current.planet.temperature} size="large" />
+                        <PlanetSphere planet={current.planet} size="large" />
 
                         <div>
                             <h1>{current.planet.name}</h1>

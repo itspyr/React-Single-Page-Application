@@ -2,6 +2,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden; /* clip the orbit ring at the picture's edge */
     background:
             radial-gradient(circle at 50% 50%, rgba(96, 97, 182, 0.25), transparent 70%),
             #05082a;
@@ -21,16 +22,13 @@
     border-radius: 12px;
 }
 
-.planet-sphere-sphere {
-    width: 55%;
-    max-width: 160px;
-    aspect-ratio: 1;
-    border-radius: 50%;
+/* soft glow and a slightly thicker ring, since these pictures are drawn much bigger */
+.planet-sphere .planet-dot {
     box-shadow: 0 0 40px rgba(201, 181, 224, 0.25);
 }
 
-.planet-sphere-large .planet-sphere-sphere {
-    max-width: 220px;
+.planet-sphere .planet-ring {
+    border-width: 2px;
 }
 
 /* on phones the picture sits above the text instead of beside it */

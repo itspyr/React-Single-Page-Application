@@ -36,12 +36,13 @@ function PlanetVisual({ planet, slotLabel, imageUrl }: PlanetVisualProps) {
 
   const showRing = (planet.mass ?? 0) >= 0.05 || (planet.radius ?? 0) >= 0.3
 
-  let color = 'purple'
+  let color = 'grey'
   if (planet.temperature != null) {
     if (planet.temperature < 150) color = 'blue'
     else if (planet.temperature <= 250) color = 'purple'
     else if (planet.temperature <= 400) color = 'sand'
-    else color = 'red'
+    else if (planet.temperature <= 1000) color = 'red'
+    else color = 'white'
   }
 
   return (

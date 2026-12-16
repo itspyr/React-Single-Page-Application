@@ -81,6 +81,14 @@
   background: radial-gradient(circle at 30% 30%, #ffd0c2, #d0605a 55%, #4a1414);
 }
 
+.planet-visual-sphere.white {
+    background: radial-gradient(circle at 30% 30%, #ffe3e7, #ffc9d1 55%, #ffb8c2);
+}
+
+.planet-visual-sphere.grey {
+    background: radial-gradient(circle at 30% 30%, #e6e6ea, #8a8a96 55%, #2a2a33);
+}
+
 .planet-visual-ring {
   position: absolute;
   border: 2px solid rgba(201, 181, 224, 0.6);

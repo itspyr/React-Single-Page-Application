@@ -1,0 +1,65 @@
+/* Planet picture shared by Explore cards, result cards and the detail page */
+
+.planet-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.planet-dot {
+    border-radius: 50%;
+}
+
+/* below 150 K */
+.planet-dot.blue {
+    background: radial-gradient(circle at 30% 30%, #b8f0ff, #3f8fb3 55%, #0a2a4a);
+}
+
+/* 150 K - 250 K */
+.planet-dot.purple {
+    background: radial-gradient(circle at 30% 30%, #C9B5E0, #6061B6 60%, #00105B);
+}
+
+/* above 250 K up to 400 K */
+.planet-dot.sand {
+    background: radial-gradient(circle at 30% 30%, #FCF9EC, #c9a77a 55%, #5a3d1e);
+}
+
+/* above 400 K up to 1000 K */
+.planet-dot.red {
+    background: radial-gradient(circle at 30% 30%, #ffd0c2, #d0605a 55%, #4a1414);
+}
+
+/* above 1000 K */
+.planet-dot.white {
+    background: radial-gradient(circle at 30% 30%, #ffe3e7, #ffc9d1 55%, #ffb8c2);
+}
+
+/* no temperature on record */
+.planet-dot.grey {
+    background: radial-gradient(circle at 30% 30%, #e6e6ea, #8a8a96 55%, #2a2a33);
+}
+
+/* orbit ring for heavier/larger planets */
+.planet-ring {
+    position: absolute;
+    border: 1.5px solid rgba(201, 181, 224, 0.6);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    transition: transform 0.4s;
+}
+
+/* tilt the ring the other way when its card is hovered */
+.card-link:hover .planet-ring,
+.result-card:hover .planet-ring,
+.detail-card:hover .planet-ring {
+    transform: rotate(18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planet-ring {
+        transition: none;
+    }
+}
