@@ -1,18 +1,6 @@
 import axios from 'axios'
 import type { Planet } from '../types/planet'
 
-// // async means waiting is involved as API calls take time
-// async function getPlanetByName(name: string) {
-//     // sending a GET request to the URL provided then storing in 'response'
-//     const response = await axios.get('https://api.api-ninjas.com/v1/planets'), {
-//         // sets the search filters, in this case we are looking for the name
-//         params: {name: name},
-//         // sending API key along with the request
-//         headers: {'X-Api-Key': import.meta.env.VITE_API_KEY},
-//     })
-//     // hands back the planet data
-//     return response.data
-// }
 
 
 export type PlanetFilters = {
@@ -75,4 +63,11 @@ export async function findPlanetByName(
         (planet) => planet.name.toLowerCase() === trimmed.toLowerCase()
     )
     return exactMatch ?? planets[0]
+}
+// Detail page: the one planet with exactly this name, or null if there isn't one.
+// (findPlanetByName above falls back to the first partial match; this one doesn't.)
+export async function getPlanetByName(name: string, signal?: AbortSignal): Promise<Planet | null> {
+    const planets = await searchPlanetsByName(name, signal)
+    const exact = planets.find((planet) => planet.name.toLowerCase() === name.toLowerCase())
+    return exact ?? null
 }
