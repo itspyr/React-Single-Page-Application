@@ -19,13 +19,13 @@ function Login() {
   const [error, setError] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
 
-  const redirectTo =
+  const redirectTo =                                            //send back to the page user was trying to access before login
     (location.state as { from?: { pathname: string } } | null)?.from?.pathname || '/'
 
   if (isAuthenticated) {
-    return <Navigate to={redirectTo} replace />
+    return <Navigate to={redirectTo} replace /> //Skip login if user is already authenticated
   }
-
+// reset the form state when switching between login, register, and reset modes
   function switchMode(nextMode: AuthMode) {
     setMode(nextMode)
     setError('')
@@ -54,7 +54,7 @@ function Login() {
     }
     return null
   }
-
+// handle login, account creation, and passcode reset form submission
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setError('')
@@ -91,7 +91,7 @@ function Login() {
       setIsSubmitting(false)
     }
   }
-
+// determine the heading, tagline, and button label based on the current mode (login, register, reset)
   const headingText =
     mode === 'login'
       ? 'PlanetDex Login'
@@ -112,7 +112,7 @@ function Login() {
       : mode === 'register'
         ? 'Create Account'
         : 'Update Passcode'
-
+// login form layout left and right
   return (
     <section className="login-page">
       <div className="login-visual-panel">
