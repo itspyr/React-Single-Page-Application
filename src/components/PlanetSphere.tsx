@@ -14,7 +14,7 @@ const SCALE = { card: 4, large: 5 }
 function PlanetSphere({ planet, size = 'card' }: PlanetSphereProps) {
     return (
         <div className={`planet-sphere planet-sphere-${size}`} aria-hidden="true">
-            /* now calls PlanetIcon to make the icon */
+            {/* now calls PlanetIcon to make the icon */}
             <PlanetIcon
                 temperature={planet.temperature}
                 mass={planet.mass}
