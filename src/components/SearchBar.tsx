@@ -7,6 +7,7 @@ type SearchBarProps = {
     placeholder?: string
     buttonText?: string
     clearOnSelect?: boolean
+    initialValue?: string // text to start the box with (results page shows the last search)
 }
 
 function SearchBar({
@@ -14,14 +15,18 @@ function SearchBar({
                        placeholder = "Search planets...",
                        buttonText = "Search",
                        clearOnSelect = false,
+                       initialValue = "",
                    }: SearchBarProps) {
-    const [searchText, setSearchText] = useState("")
+    const [searchText, setSearchText] = useState(initialValue)
     const [suggestions, setSuggestions] = useState<string[]>([])
     const [error, setError] = useState('')   // validation message
+    // only fetch/show suggestions while the user is actually typing
+    // (so a pre-filled box on the results page doesn't pop open a dropdown)
+    const [showSuggestions, setShowSuggestions] = useState(false)
 
     // autocomplete: fetch suggestions after the user stops typing
     useEffect(() => {
-        if (searchText.trim() === '') return
+        if (searchText.trim() === '' || !showSuggestions) return
 
         let cancelled = false
         const controller = new AbortController()
@@ -54,10 +59,11 @@ function SearchBar({
             controller.abort()
             clearTimeout(timer)
         }
-    }, [searchText])
+    }, [searchText, showSuggestions])
 
     // clicking a suggestion
     function handleSelect(name: string) {
+        setShowSuggestions(false)
         setError('')
         setSuggestions([])
         setSearchText(clearOnSelect ? "" : name)
@@ -94,6 +100,7 @@ function SearchBar({
         }
 
         // valid
+        setShowSuggestions(false)
         setError('')
         setSuggestions([])
         onSearch(searchText)
@@ -112,6 +119,7 @@ function SearchBar({
                     onChange={(e) => {
                         const value = e.target.value
                         setSearchText(value)
+                        setShowSuggestions(true)
                         setError('')   // clear old error when typing
                         if (value.trim() === '') {
                             setSuggestions([])
@@ -123,7 +131,7 @@ function SearchBar({
 
             {error && <p className="search-error">{error}</p>}
 
-            {searchText && suggestions.length > 0 && (
+            {showSuggestions && searchText && suggestions.length > 0 && (
                 <ul className="suggestions">
                     {suggestions.map((name) => (
                         <li key={name} onClick={() => handleSelect(name)}>{name}</li>

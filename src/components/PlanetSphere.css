@@ -1,0 +1,43 @@
+.planet-sphere {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+            radial-gradient(circle at 50% 50%, rgba(96, 97, 182, 0.25), transparent 70%),
+            #05082a;
+}
+
+/* image area on the left of a result card */
+.planet-sphere-card {
+    flex: 1 1 260px;
+    min-height: 240px;
+    border-right: 1px solid rgba(201, 181, 224, 0.35);
+}
+
+/* bigger picture on the detail page */
+.planet-sphere-large {
+    width: 100%;
+    min-height: 320px;
+    border-radius: 12px;
+}
+
+.planet-sphere-sphere {
+    width: 55%;
+    max-width: 160px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(201, 181, 224, 0.25);
+}
+
+.planet-sphere-large .planet-sphere-sphere {
+    max-width: 220px;
+}
+
+/* on phones the picture sits above the text instead of beside it */
+@media (max-width: 700px) {
+    .planet-sphere-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(201, 181, 224, 0.35);
+        min-height: 200px;
+    }
+}
