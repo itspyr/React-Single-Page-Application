@@ -81,14 +81,40 @@ export function getAllStats(planet: Planet): PlanetStat[] {
     ]
 }
 
-// Colors for the planet picture: cold planets look blue, hot planets look orange.
-export function getPlanetColors(temperature: number | null | undefined): { light: string; dark: string } {
-    if (temperature == null) {
-        return { light: '#C9B5E0', dark: '#6061B6' }
+// ===== Planet picture rules (one place, used by Explore cards, result cards and the detail page) =====
+
+export type PlanetColor = 'blue' | 'purple' | 'sand' | 'red' | 'white' |'grey'
+
+export type PlanetLook = {
+    color: PlanetColor
+    size: number                                  // sphere width/height in px
+    ring: { width: number; height: number } | null // null = no orbit ring
+}
+
+// color by temperature (K), size by radius (Jupiters), ring for heavier/larger planets
+export function getPlanetLook(
+    temperature: number | null | undefined,
+    mass: number | null | undefined,
+    radius: number | null | undefined,
+): PlanetLook {
+    let color: PlanetColor = 'grey' // no temperature on record
+    if (temperature != null) {
+        if (temperature < 150) color = 'blue'
+        else if (temperature <= 250) color = 'purple'
+        else if (temperature <= 400) color = 'sand'
+        else if (temperature <= 1000) color = 'red'
+        else color = 'white'
     }
-    const heat = Math.min(Math.max((temperature - 50) / 1450, 0), 1) // 50 K -> 0, 1500 K -> 1
-    const hue = Math.round(220 - heat * 200)
-    return { light: `hsl(${hue} 60% 70%)`, dark: `hsl(${hue} 55% 25%)` }
+
+    // 18px near 0, capped at 33px once radius >= 1.5; unknown radius = 24px
+    const size = radius != null && radius > 0 ? Math.round(18 + Math.min(radius, 1.5) * 10) : 24
+
+    const showRing = (mass ?? 0) >= 0.05 || (radius ?? 0) >= 0.3
+    const ring = showRing
+        ? { width: Math.round(size * 1.65), height: Math.max(7, Math.round(size * 0.3)) }
+        : null
+
+    return { color, size, ring }
 }
 
 // ===== Search rules (one place, used by the dropdown AND the results list) =====

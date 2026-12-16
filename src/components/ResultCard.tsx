@@ -17,7 +17,7 @@ function ResultCard({ planet }: ResultCardProps) {
 
     return (
         <article className="result-card">
-            <PlanetSphere temperature={planet.temperature} />
+            <PlanetSphere planet={planet} />
 
             <div className="result-card-body">
                 <h2 className="result-card-name">{planet.name}</h2>

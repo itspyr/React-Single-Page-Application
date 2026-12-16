@@ -39,13 +39,14 @@ function PlanetVisual({ planet, slotLabel, imageUrl }: PlanetVisualProps) {
   // Only larger or heavier planets get a ring, while keeping the visual compact.
   const showRing = (planet.mass ?? 0) >= 0.05 || (planet.radius ?? 0) >= 0.3
 
-  // Map temperature ranges to colors for quick visual temperature cues.
-  let color = 'purple'
+  // Maps temperature to colors
+  let color = 'grey'
   if (planet.temperature != null) {
     if (planet.temperature < 150) color = 'blue'
     else if (planet.temperature <= 250) color = 'purple'
     else if (planet.temperature <= 400) color = 'sand'
-    else color = 'red'
+    else if (planet.temperature <= 1000) color = 'red'
+    else color = 'white'
   }
 
   return (

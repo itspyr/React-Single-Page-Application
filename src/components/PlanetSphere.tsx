@@ -1,20 +1,25 @@
-import { getPlanetColors } from '../utils/planetFormat'
+import PlanetIcon from './PlanetIcon'
+import type { Planet } from '../types/planet'
 import './PlanetSphere.css'
 
 type PlanetSphereProps = {
-    temperature?: number | null
+    planet: Planet
     size?: 'card' | 'large'
 }
 
-// The API has no images, so this draws a simple planet tinted by its temperature.
-function PlanetSphere({ temperature, size = 'card' }: PlanetSphereProps) {
-    const { light, dark } = getPlanetColors(temperature)
+// how much bigger than the Explore card icon each picture is drawn
+const SCALE = { card: 4, large: 5 }
 
+// The API has no images, so this draws the same planet the Explore cards use, just bigger.
+function PlanetSphere({ planet, size = 'card' }: PlanetSphereProps) {
     return (
         <div className={`planet-sphere planet-sphere-${size}`} aria-hidden="true">
-            <div
-                className="planet-sphere-sphere"
-                style={{ background: `radial-gradient(circle at 35% 30%, ${light} 0%, ${dark} 75%)` }}
+            {/* now calls PlanetIcon to make the icon */}
+            <PlanetIcon
+                temperature={planet.temperature}
+                mass={planet.mass}
+                radius={planet.radius}
+                scale={SCALE[size]}
             />
         </div>
     )
