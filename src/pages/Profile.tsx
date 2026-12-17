@@ -12,8 +12,6 @@ import {
     getUserDetails,
     updateUserDetails,
 } from "../services/authService";
-import { getFavorites, removeFavorite } from "../services/favoritesService";
-import { planetPath } from "../utils/navigation";
 
 export type { FavoritePlanet };
 
@@ -200,7 +198,7 @@ export function ProfilePage({userName = "Your name", username = "", email = "", 
 
             <main className="profile-body">
                 <aside className="profile-sidebar">
-                    <h2 className="profile-sidebar-title">Manage your account</h2>
+                    <h2 style={{ color: "#0b1460" }} className="profile-sidebar-title">Manage your account</h2>
                     <ul className="profile-section-list">
                         {SECTIONS.map((section) => {
                             const isActive = section.id === activeId;
@@ -227,7 +225,7 @@ export function ProfilePage({userName = "Your name", username = "", email = "", 
                 <section className="profile-detail" aria-live="polite">
                     {activeSection ? (
                         <div className="profile-detail-content">
-                            <h2>{activeSection.id === "favorites" ? "Favorite planets" : activeSection.label}</h2>
+                            <h2 style={{ color: "#0b1460" }}>{activeSection.id === "favorites" ? "Favorite planets" : activeSection.label}</h2>
                             {renderSection(activeSection.id)}
                         </div>
                     ) : (
@@ -245,7 +243,6 @@ export function ProfilePage({userName = "Your name", username = "", email = "", 
 // This connects the page to the logged-in user.
 function Profile() {
     const { user, logout } = useAuth();
-    const navigate = useNavigate();
     const [username, setUsername] = useState(user?.username ?? "");
     const details = getUserDetails(username);
 
@@ -263,23 +260,11 @@ function Profile() {
         logout();
     }
 
-    function handleRemoveFavorite(planet: FavoritePlanet) {
-        removeFavorite(username, planet.id);
-    }
-
-    // opens the planet's page; its "Back" link returns to the profile
-    function handleSelectFavorite(planet: FavoritePlanet) {
-        navigate(planetPath(planet.name), { state: { from: "/profile" } });
-    }
-
     return (
         <ProfilePage
             userName={details?.name ?? username}
             username={username}
             email={details?.email ?? ""}
-            favorites={getFavorites(username)}
-            onSelectFavorite={handleSelectFavorite}
-            onRemoveFavorite={handleRemoveFavorite}
             onUpdateProfile={handleUpdateProfile}
             onChangePassword={handleChangePassword}
             onDeleteAccount={handleDeleteAccount}
