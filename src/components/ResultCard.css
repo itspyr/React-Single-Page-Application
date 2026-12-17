@@ -3,7 +3,7 @@
     display: flex;
     flex-wrap: wrap;
     text-align: left;
-    border: 1px solid #C9B5E0;
+    border: 1px solid #6061B6; /* same periwinkle as the search bar */
     border-radius: 12px;
     overflow: hidden;
     background: rgba(0, 16, 91, 0.55); /* see-through navy over the stars */

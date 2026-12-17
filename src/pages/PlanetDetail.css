@@ -1,7 +1,8 @@
 /* Detail page reuses the starry .search-page background from Search.css */
 .search-page.detail-page {
     justify-content: flex-start;
-    padding: 2rem 1.5rem 4rem;
+    /* less space around the card on small screens */
+    padding: clamp(1rem, 4vw, 2rem) clamp(0.75rem, 4vw, 1.5rem) 4rem;
     box-sizing: border-box;
 }
 
@@ -30,9 +31,10 @@
 .detail-card {
     position: relative; /* lets the favorite star sit in the top-right corner */
     display: grid;
-    grid-template-columns: minmax(240px, 2fr) 3fr;
-    gap: 2rem;
-    padding: 2rem;
+    /* picture | text side by side; both shrink with the screen (stacks on phones, see below) */
+    grid-template-columns: minmax(200px, 2fr) minmax(0, 3fr);
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1rem, 4vw, 2rem);
     border: 1px solid #C9B5E0;
     border-radius: 12px;
     background: rgba(0, 16, 91, 0.55);
@@ -56,9 +58,10 @@
 .search-page.detail-page h1 {
     padding-right: 2.5rem; /* keeps long names clear of the star */
     margin: 0 0 1rem;
-    font-size: 2.75rem;
+    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem); /* shrinks smoothly on smaller screens */
     letter-spacing: 0;
     text-align: left;
+    overflow-wrap: anywhere; /* very long planet names wrap instead of overflowing */
 }
 
 .detail-description {
@@ -70,7 +73,7 @@
 .detail-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 2rem;
+    gap: 1rem clamp(1rem, 3vw, 2rem);
     margin: 0;
     padding-top: 1.5rem;
     border-top: 1px solid rgba(201, 181, 224, 0.35);
@@ -88,12 +91,18 @@
     font-size: 1.05rem;
     font-weight: 600;
     color: #FCF9EC;
+    overflow-wrap: anywhere; /* long values wrap inside their column */
 }
 
+/* phones: picture on top, text underneath */
 @media (max-width: 700px) {
     .detail-card {
         grid-template-columns: 1fr;
-        padding: 1.25rem;
+    }
+
+    /* shorter picture on phones, so the name and stats aren't pushed far down */
+    .detail-card .planet-sphere-large {
+        min-height: clamp(200px, 55vw, 320px);
     }
 
     /* the star sits on the picture on phones, so give it a backing */
@@ -102,8 +111,11 @@
         right: 0.75rem;
         background: rgba(0, 16, 91, 0.7);
     }
+}
 
-    .search-page.detail-page h1 {
-        font-size: 2rem;
+/* small phones: stats in one column so labels and values don't get squeezed */
+@media (max-width: 400px) {
+    .detail-stats {
+        grid-template-columns: 1fr;
     }
 }
