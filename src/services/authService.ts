@@ -1,4 +1,5 @@
 import type { AuthUser, StoredUser, UserDetails } from '../types/auth'
+import { clearFavorites, renameFavoritesUser } from './favoritesService'
 
 const USERS_KEY = 'planetdex_users'
 const SESSION_KEY = 'planetdex_session'
@@ -8,14 +9,16 @@ function toHex(bytes: Uint8Array): string {
       .map((b) => b.toString(16).padStart(2, '0'))
       .join('')
 }
-
+// hashing
 function createSalt(): string {
+  // A fresh random salt keeps identical passcodes from producing the same hash.
   const bytes = new Uint8Array(16)
   crypto.getRandomValues(bytes)
   return toHex(bytes)
 }
 
 async function hashPasscode(passcode: string, salt: string): Promise<string> {
+  // Salt before hashing so the same passcode differs across accounts.
   if (!window.crypto?.subtle) {
     throw new Error('Secure hashing requires localhost or HTTPS.')
   }
@@ -64,6 +67,7 @@ export function getSessionUser(): AuthUser | null {
 }
 
 export async function loginUser(username: string, passcode: string): Promise<AuthUser> {
+  // Hash the entered passcode with the account salt before comparing it.
   const normalized = username.trim().toLowerCase()
   const users = getStoredUsers()
   const match = users.find((u) => u.username.toLowerCase() === normalized)
@@ -107,6 +111,7 @@ export async function resetUserPasscode(
     username: string,
     newPasscode: string
 ): Promise<void> {
+  // Replacing both the salt and hash invalidates the previous passcode.
   const normalized = username.trim().toLowerCase()
   const users = getStoredUsers()
   const index = users.findIndex((u) => u.username.toLowerCase() === normalized)
@@ -144,6 +149,7 @@ export function getUserDetails(username: string): UserDetails | null {
 }
 
 export function updateUserDetails(currentUsername: string, details: UserDetails): AuthUser {
+  // Update the stored account and refresh the session when the username changes.
   const users = getStoredUsers()
   const index = findUserIndex(users, currentUsername)
   if (index === -1) {
@@ -165,6 +171,7 @@ export function updateUserDetails(currentUsername: string, details: UserDetails)
     email: details.email.trim(),
   }
   saveUsers(users)
+  renameFavoritesUser(currentUsername, newUsername) // favorites follow the new username
   return saveSession(newUsername)
 }
 
@@ -173,6 +180,7 @@ export async function changeUserPasscode(
     currentPasscode: string,
     newPasscode: string
 ): Promise<void> {
+  // Verify the current passcode before replacing it with a newly salted hash.
   const users = getStoredUsers()
   const index = findUserIndex(users, username)
   if (index === -1) {
@@ -197,6 +205,7 @@ export function deleteUser(username: string): void {
     throw new Error('No account found with that username.')
   }
   saveUsers(users.filter((_, i) => i !== index))
+  clearFavorites(username)
   logoutUser()
 }
 

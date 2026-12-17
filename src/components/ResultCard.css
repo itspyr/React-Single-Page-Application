@@ -1,0 +1,104 @@
+.result-card {
+    position: relative; /* lets the arrow sit in the top-right corner */
+    display: flex;
+    flex-wrap: wrap;
+    text-align: left;
+    border: 1px solid #C9B5E0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0, 16, 91, 0.55); /* see-through navy over the stars */
+    color: #FCF9EC;
+}
+
+.result-card-body {
+    flex: 999 1 320px; /* takes the rest of the row, wraps under the picture on phones */
+    min-width: 0;
+    padding: 1.75rem 4.5rem 1.75rem 2rem; /* extra right padding keeps text clear of the arrow */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.result-card-name {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #FCF9EC;
+    letter-spacing: 0;
+}
+
+/* pulls the star left so its leftmost point lines up with the description text
+   (same 8px as on the explore cards) */
+.result-card-body .favorite-title .favorite-btn {
+    margin-left: -8px;
+}
+
+.result-card-description {
+    margin: 0;
+    color: #C9B5E0;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+/* row of four stats under a divider */
+.result-card-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(201, 181, 224, 0.35);
+}
+
+.result-card-stats dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #C9B5E0;
+}
+
+.result-card-stats dd {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #FCF9EC;
+}
+
+/* arrow link to the detail page */
+.result-card-link {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    color: #FCF9EC;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.result-card-link:hover,
+.result-card-link:focus-visible {
+    background: rgba(96, 97, 182, 0.35);
+    border-color: #C9B5E0;
+    outline: none;
+}
+
+@media (max-width: 700px) {
+    .result-card-body {
+        padding: 1.5rem;
+    }
+
+    .result-card-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* the arrow sits on the picture on phones, so give it a backing */
+    .result-card-link {
+        top: 0.75rem;
+        right: 0.75rem;
+        background: rgba(0, 16, 91, 0.7);
+    }
+}

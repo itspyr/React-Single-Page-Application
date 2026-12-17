@@ -5,6 +5,7 @@ import PlanetVisual from '../components/PlanetVisual'
 import CompareTable from '../components/CompareTable'
 import { findPlanetByName } from '../services/planetService'
 import type { Planet } from '../types/planet'
+import { planetPath } from '../utils/navigation'
 import './Compare.css'
 
 export type CompareProps = {
@@ -12,7 +13,7 @@ export type CompareProps = {
   initialPlanetB?: string
   getPlanetImage?: (planet: Planet) => string | undefined
 }
-
+// Returns a string describing the planet's temperature and size classification.
 function getClassification(planet: Planet): string {
   let temp = 'Unknown Temp'
   if (planet.temperature != null) {
@@ -40,11 +41,18 @@ function Compare({
 
   const [planetA, setPlanetA] = useState<Planet | null>(null)
   const [planetB, setPlanetB] = useState<Planet | null>(null)
+
+  // this comparison as a URL (/compare?p1=Mars&p2=Earth), so the planet page's
+  // "Back to compare" reopens the same two planets instead of an empty page
+  const compareParams = new URLSearchParams()
+  if (planetA) compareParams.set('p1', planetA.name)
+  if (planetB) compareParams.set('p2', planetB.name)
+  const compareUrl = compareParams.size > 0 ? `/compare?${compareParams}` : '/compare'
   const [loadingA, setLoadingA] = useState(false)
   const [loadingB, setLoadingB] = useState(false)
   const [errorA, setErrorA] = useState('')
   const [errorB, setErrorB] = useState('')
-
+// loads a planet into slot and prevents loading the same planet into both slots
   async function loadSlot(slot: 'a' | 'b', query: string) {
     const trimmed = query.trim()
     const setLoading = slot === 'a' ? setLoadingA : setLoadingB
@@ -84,7 +92,7 @@ function Compare({
       setLoading(false)
     }
   }
-
+// loads initial planets from query params if present
   useEffect(() => {
     const paramA = searchParams.get('p1') || initialPlanetA
     const paramB = searchParams.get('p2') || initialPlanetB
@@ -119,7 +127,7 @@ function Compare({
       controller.abort()
     }
   }, [initialPlanetA, initialPlanetB, searchParams])
-
+// render either a selected planet card with a clear button or an empty placeholder
   function renderCard(
     planet: Planet | null,
     label: string,
@@ -137,7 +145,8 @@ function Compare({
             {planet ? (
               <>
                 <Link
-                  to={`/results?name=${encodeURIComponent(planet.name)}`}
+                  to={planetPath(planet.name)}
+                  state={{ from: compareUrl }}
                   className="compare-planet-name-link"
                 >
                   {planet.name}
@@ -170,7 +179,7 @@ function Compare({
         <p className="compare-subtitle">
           Pick any two planets to compare their stats side by side.
         </p>
-
+{/* search bar */}
         <section className="compare-search-row">
           <div className="compare-search-slot">
             <SearchBar
@@ -196,7 +205,7 @@ function Compare({
             {errorB && <p className="compare-error">{errorB}</p>}
           </div>
         </section>
-
+{/* visual preview cards */}
         <section className="compare-cards-grid">
           {renderCard(planetA, 'Planet 1', () => {
             setPlanetA(null)
@@ -207,11 +216,12 @@ function Compare({
             setErrorB('')
           })}
         </section>
-
+{/* statistics comparison table */}
         <CompareTable
           planetA={planetA}
           planetB={planetB}
           getClassification={getClassification}
+          fromUrl={compareUrl}
         />
       </div>
     </main>

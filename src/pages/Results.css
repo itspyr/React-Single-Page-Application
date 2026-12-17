@@ -1,0 +1,133 @@
+/* Results page reuses the starry .search-page background from Search.css */
+.search-page.results-page {
+    justify-content: flex-start; /* results start at the top instead of the middle */
+    padding: 0 1.5rem 4rem;
+    box-sizing: border-box;
+}
+
+.search-page.results-page h1 {
+    font-size: 3.5rem; /* smaller than the home page so results show sooner */
+    margin: 2.5rem 0 1.25rem;
+}
+
+/* "You searched: ..." line under the search bar */
+.results-query {
+    margin: 1rem 0 0;
+    color: #C9B5E0;
+    font-size: 1.1rem;
+}
+
+.results-query strong {
+    color: #FCF9EC;
+}
+
+/* line between the search area and the results */
+.results-divider {
+    width: min(960px, 100%);
+    margin: 2rem 0;
+    border: none;
+    border-top: 1px solid rgba(201, 181, 224, 0.35);
+}
+
+/* keep the search bar inside the page padding on phones */
+.search-page.results-page .search-wrapper {
+    width: min(600px, 100%);
+}
+
+/*lets the search box shrink on phones so it doesn't push the button off screen*/
+.search-page.results-page input {
+    min-width: 0;
+}
+
+.results-list {
+    width: min(960px, 100%);
+}
+
+.results-count {
+    margin: 0 0 1.25rem;
+    text-align: left;
+    color: #C9B5E0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* stack of result cards with a line between each one */
+.results-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.results-cards > li + li {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201, 181, 224, 0.35);
+}
+
+/* loading, empty and error messages (also used on the detail page) */
+.results-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 3rem 1rem;
+    color: #C9B5E0;
+    font-size: 1.1rem;
+}
+
+.results-error {
+    border: 1px solid #e05252;
+    border-radius: 12px;
+    background: rgba(224, 82, 82, 0.12);
+    color: #ffd2d2;
+}
+
+/* beats the ".search-page button" style meant for the search button */
+.search-page .results-retry {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 999px;
+}
+
+@media (max-width: 700px) {
+    .search-page.results-page h1 {
+        font-size: 2.5rem;
+        margin: 1.75rem 0 1rem;
+    }
+}
+
+/* "Load more" under the list */
+.results-more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+}
+
+/* beats the ".search-page button" pill style meant for the search button */
+.search-page .results-load-more {
+    padding: 0.75rem 2.25rem;
+    font-size: 1rem;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid #6061B6;
+    color: #FCF9EC;
+}
+
+.search-page .results-load-more:hover:not(:disabled) {
+    background: rgba(96, 97, 182, 0.35);
+}
+
+.search-page .results-load-more:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.results-more-error {
+    margin: 0;
+    color: #ffb3c7;
+}

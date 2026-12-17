@@ -5,6 +5,7 @@ import StarMap from '../components/StarMap'
 import { getPlanetsBatch, type PlanetFilters } from '../services/planetService'
 import type { Planet } from '../types/planet'
 import './Explore.css'
+import { planetPath } from '../utils/navigation'
 
 const PAGE_SIZE = 30 // the API gives 30 per call
 const MAP_PAGES = 3  // map view loads 3 calls at once = 90 planets
@@ -92,7 +93,8 @@ function Explore() {
     }
 
     function goToPlanet(name: string) {
-        navigate(`/results?name=${encodeURIComponent(name)}`)
+        // straight to the planet (we already know its exact name); Back returns to Explore
+        navigate(planetPath(name), { state: { from: '/explore' } })
     }
 
     // Prev / Page / Next, used by both views

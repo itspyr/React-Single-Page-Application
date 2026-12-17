@@ -168,10 +168,20 @@
     background: rgba(96, 97, 182, 0.18);
 }
 
-/* planet name: leaves room on the right for the little planet */
-.explore-page .planet-card h2 {
+/* star + planet name: leaves room on the right for the little planet */
+.explore-page .planet-card-title {
     margin: 0 0 0.9rem;
     padding-right: 3.5rem;
+}
+
+/* pulls the star left so its leftmost point lines up with the temp/distance text
+   (the 24px star sits 6px inside the 36px button, and its left point is 2px into the icon) */
+.explore-page .planet-card-title .favorite-btn {
+    margin-left: -8px;
+}
+
+.explore-page .planet-card h2 {
+    margin: 0;
     font-size: 1.15rem;
     color: #FCF9EC;
 }
@@ -191,43 +201,6 @@
     right: 0.95rem;
     width: 44px;
     height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-}
-
-.explore-page .planet-dot {
-    border-radius: 50%;
-}
-
-.explore-page .planet-dot.purple {
-    background: radial-gradient(circle at 30% 30%, #C9B5E0, #6061B6 60%, #00105B);
-}
-
-.explore-page .planet-dot.sand {
-    background: radial-gradient(circle at 30% 30%, #FCF9EC, #c9a77a 55%, #5a3d1e);
-}
-
-.explore-page .planet-dot.blue {
-    background: radial-gradient(circle at 30% 30%, #b8f0ff, #3f8fb3 55%, #0a2a4a);
-}
-
-.explore-page .planet-dot.red {
-    background: radial-gradient(circle at 30% 30%, #ffd0c2, #d0605a 55%, #4a1414);
-}
-
-/* orbit ring for heavier/larger planets */
-.explore-page .planet-ring {
-    position: absolute;
-    border: 1.5px solid rgba(201, 181, 224, 0.6);
-    border-radius: 50%;
-    transform: rotate(-18deg);
-    transition: transform 0.4s;
-}
-
-.explore-page .card-link:hover .planet-ring {
-    transform: rotate(18deg);
 }
 
 /* Loading / no results / API error messages */

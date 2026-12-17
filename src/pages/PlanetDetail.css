@@ -1,0 +1,109 @@
+/* Detail page reuses the starry .search-page background from Search.css */
+.search-page.detail-page {
+    justify-content: flex-start;
+    padding: 2rem 1.5rem 4rem;
+    box-sizing: border-box;
+}
+
+.detail-inner {
+    width: min(960px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.detail-back {
+    align-self: flex-start;
+    padding: 0.5rem 0;
+    color: #C9B5E0;
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.detail-back:hover,
+.detail-back:focus-visible {
+    color: #FCF9EC;
+    text-decoration: underline;
+}
+
+.detail-card {
+    position: relative; /* lets the favorite star sit in the top-right corner */
+    display: grid;
+    grid-template-columns: minmax(240px, 2fr) 3fr;
+    gap: 2rem;
+    padding: 2rem;
+    border: 1px solid #C9B5E0;
+    border-radius: 12px;
+    background: rgba(0, 16, 91, 0.55);
+    color: #FCF9EC;
+}
+
+/* favorite star in the card's top-right corner
+   (extra classes so these win over the base star styles in FavoriteButton.css) */
+.detail-card .detail-favorite.favorite-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+}
+
+.detail-card .detail-favorite svg {
+    font-size: 1.75rem;
+}
+
+.search-page.detail-page h1 {
+    padding-right: 2.5rem; /* keeps long names clear of the star */
+    margin: 0 0 1rem;
+    font-size: 2.75rem;
+    letter-spacing: 0;
+    text-align: left;
+}
+
+.detail-description {
+    margin: 0 0 1.5rem;
+    color: #C9B5E0;
+    line-height: 1.6;
+}
+
+.detail-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(201, 181, 224, 0.35);
+}
+
+.detail-stats dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #C9B5E0;
+}
+
+.detail-stats dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #FCF9EC;
+}
+
+@media (max-width: 700px) {
+    .detail-card {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+    }
+
+    /* the star sits on the picture on phones, so give it a backing */
+    .detail-card .detail-favorite.favorite-btn {
+        top: 0.75rem;
+        right: 0.75rem;
+        background: rgba(0, 16, 91, 0.7);
+    }
+
+    .search-page.detail-page h1 {
+        font-size: 2rem;
+    }
+}

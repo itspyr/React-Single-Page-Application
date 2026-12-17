@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import type { Planet } from '../types/planet'
+import { planetPath } from '../utils/navigation'
 
 type CompareTableProps = {
   planetA: Planet | null
   planetB: Planet | null
   getClassification: (planet: Planet) => string
+  fromUrl: string // this comparison's URL, so the planet page can link back to it
 }
 
 type MetricRow = {
@@ -14,6 +16,7 @@ type MetricRow = {
 }
 
 function formatNum(value: number | null, decimals = 4) {
+  // Show large values compactly while preserving precision for smaller measurements.
   if (value == null) return 'Unknown'
   if (Math.abs(value) >= 1000) {
     return value.toLocaleString(undefined, { maximumFractionDigits: 2 })
@@ -22,11 +25,12 @@ function formatNum(value: number | null, decimals = 4) {
 }
 
 function formatTemp(kelvin: number | null) {
+  // Display Kelvin alongside Celsius for an easier scientific comparison.
   if (kelvin == null) return 'Unknown'
   return `${formatNum(kelvin, 1)} K (${Math.round(kelvin - 273.15)} °C)`
 }
 
-function CompareTable({ planetA, planetB, getClassification }: CompareTableProps) {
+function CompareTable({ planetA, planetB, getClassification, fromUrl }: CompareTableProps) {
   const rows: MetricRow[] = [
     {
       label: 'Classification',
@@ -80,7 +84,7 @@ function CompareTable({ planetA, planetB, getClassification }: CompareTableProps
   function renderHeader(planet: Planet | null, fallback: string) {
     if (!planet) return fallback
     return (
-      <Link to={`/results?name=${encodeURIComponent(planet.name)}`} className="compare-table-link">
+      <Link to={planetPath(planet.name)} state={{ from: fromUrl }} className="compare-table-link">
         {planet.name}
       </Link>
     )
@@ -100,6 +104,7 @@ function CompareTable({ planetA, planetB, getClassification }: CompareTableProps
           {rows.map((row) => {
             const numA = planetA && row.getNumber ? row.getNumber(planetA) : null
             const numB = planetB && row.getNumber ? row.getNumber(planetB) : null
+            // Numeric metrics highlight the larger value in each comparison row.
             const aWins = numA != null && numB != null && numA > numB
             const bWins = numA != null && numB != null && numB > numA
 

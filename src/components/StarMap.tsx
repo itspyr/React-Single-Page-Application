@@ -10,13 +10,14 @@ type StarMapProps = {
 // what's showing in the hover card, plus where to put it (px inside the map)
 type Hovered = { planet: Planet; x: number; y: number }
 
-// same color buckets PlanetCard uses
+// same temperature buckets as PlanetIcon (getPlanetLook), as SVG fill colors
 function tempColor(temp: number | null) {
-    if (temp == null) return '#9b8cf0'
+    if (temp == null) return '#8a8a96' //grey for no temperature on record
     if (temp < 150) return '#5aa9e6'
     if (temp <= 250) return '#9b8cf0'
     if (temp <= 400) return '#d9b77e'
-    return '#e0675f'
+    if (temp <= 1000) return '#e0675f'
+    return '#fcd5db'
 }
 
 // heavier planet = bigger dot (capped so gas giants don't cover everything)

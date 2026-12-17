@@ -1,0 +1,52 @@
+/* Star button for adding a planet to favorites.
+   The ".search-page" versions beat the ".search-page button" pill style in Search.css,
+   which the results and planet detail pages would otherwise give the star. */
+.favorite-btn,
+.search-page .favorite-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #C9B5E0; /* lavender outline when not a favorite */
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.favorite-btn:hover,
+.favorite-btn:focus-visible,
+.search-page .favorite-btn:hover,
+.search-page .favorite-btn:focus-visible {
+    background: rgba(96, 97, 182, 0.35);
+    border-color: #C9B5E0;
+    color: #FCF9EC;
+    outline: none;
+}
+
+/* same gold as the stars on the profile page */
+.favorite-btn.is-favorite,
+.favorite-btn.is-favorite:hover,
+.favorite-btn.is-favorite:focus-visible,
+.search-page .favorite-btn.is-favorite,
+.search-page .favorite-btn.is-favorite:hover,
+.search-page .favorite-btn.is-favorite:focus-visible {
+    color: #eab308;
+}
+
+/* star + planet name on one line (results and explore cards) */
+.favorite-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.favorite-title h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

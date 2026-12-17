@@ -1,0 +1,41 @@
+.planet-sphere {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* clip the orbit ring at the picture's edge */
+    background:
+            radial-gradient(circle at 50% 50%, rgba(96, 97, 182, 0.25), transparent 70%),
+            #05082a;
+}
+
+/* image area on the left of a result card */
+.planet-sphere-card {
+    flex: 1 1 260px;
+    min-height: 240px;
+    border-right: 1px solid rgba(201, 181, 224, 0.35);
+}
+
+/* bigger picture on the detail page */
+.planet-sphere-large {
+    width: 100%;
+    min-height: 320px;
+    border-radius: 12px;
+}
+
+/* soft glow and a slightly thicker ring, since these pictures are drawn much bigger */
+.planet-sphere .planet-dot {
+    box-shadow: 0 0 40px rgba(201, 181, 224, 0.25);
+}
+
+.planet-sphere .planet-ring {
+    border-width: 2px;
+}
+
+/* on phones the picture sits above the text instead of beside it */
+@media (max-width: 700px) {
+    .planet-sphere-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(201, 181, 224, 0.35);
+        min-height: 200px;
+    }
+}
