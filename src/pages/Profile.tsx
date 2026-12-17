@@ -12,6 +12,8 @@ import {
     getUserDetails,
     updateUserDetails,
 } from "../services/authService";
+import { getFavorites, removeFavorite } from "../services/favoritesService";
+import { planetPath } from "../utils/navigation";
 
 export type { FavoritePlanet };
 
@@ -243,6 +245,7 @@ export function ProfilePage({userName = "Your name", username = "", email = "", 
 // This connects the page to the logged-in user.
 function Profile() {
     const { user, logout } = useAuth();
+    const navigate = useNavigate();
     const [username, setUsername] = useState(user?.username ?? "");
     const details = getUserDetails(username);
 
@@ -260,11 +263,23 @@ function Profile() {
         logout();
     }
 
+    function handleRemoveFavorite(planet: FavoritePlanet) {
+        removeFavorite(username, planet.id);
+    }
+
+    // opens the planet's page; its "Back" link returns to the profile
+    function handleSelectFavorite(planet: FavoritePlanet) {
+        navigate(planetPath(planet.name), { state: { from: "/profile" } });
+    }
+
     return (
         <ProfilePage
             userName={details?.name ?? username}
             username={username}
             email={details?.email ?? ""}
+            favorites={getFavorites(username)}
+            onSelectFavorite={handleSelectFavorite}
+            onRemoveFavorite={handleRemoveFavorite}
             onUpdateProfile={handleUpdateProfile}
             onChangePassword={handleChangePassword}
             onDeleteAccount={handleDeleteAccount}
