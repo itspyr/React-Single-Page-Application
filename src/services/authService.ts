@@ -1,4 +1,5 @@
 import type { AuthUser, StoredUser, UserDetails } from '../types/auth'
+import { clearFavorites, renameFavoritesUser } from './favoritesService'
 
 const USERS_KEY = 'planetdex_users'
 const SESSION_KEY = 'planetdex_session'
@@ -170,6 +171,7 @@ export function updateUserDetails(currentUsername: string, details: UserDetails)
     email: details.email.trim(),
   }
   saveUsers(users)
+  renameFavoritesUser(currentUsername, newUsername) // favorites follow the new username
   return saveSession(newUsername)
 }
 
@@ -203,6 +205,7 @@ export function deleteUser(username: string): void {
     throw new Error('No account found with that username.')
   }
   saveUsers(users.filter((_, i) => i !== index))
+  clearFavorites(username)
   logoutUser()
 }
 

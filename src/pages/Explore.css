@@ -168,10 +168,20 @@
     background: rgba(96, 97, 182, 0.18);
 }
 
-/* planet name: leaves room on the right for the little planet */
-.explore-page .planet-card h2 {
+/* star + planet name: leaves room on the right for the little planet */
+.explore-page .planet-card-title {
     margin: 0 0 0.9rem;
     padding-right: 3.5rem;
+}
+
+/* pulls the star left so its leftmost point lines up with the temp/distance text
+   (the 24px star sits 6px inside the 36px button, and its left point is 2px into the icon) */
+.explore-page .planet-card-title .favorite-btn {
+    margin-left: -8px;
+}
+
+.explore-page .planet-card h2 {
+    margin: 0;
     font-size: 1.15rem;
     color: #FCF9EC;
 }

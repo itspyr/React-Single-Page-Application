@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import PlanetSphere from './PlanetSphere'
+import FavoriteButton from './FavoriteButton'
 import type { Planet } from '../types/planet'
 import { planetPath } from '../utils/navigation'
 import { describePlanet, getKeyStats } from '../utils/planetFormat'
@@ -20,7 +21,10 @@ function ResultCard({ planet }: ResultCardProps) {
             <PlanetSphere planet={planet} />
 
             <div className="result-card-body">
-                <h2 className="result-card-name">{planet.name}</h2>
+                <div className="favorite-title">
+                    <FavoriteButton planetName={planet.name} />
+                    <h2 className="result-card-name">{planet.name}</h2>
+                </div>
                 <p className="result-card-description">{describePlanet(planet)}</p>
 
                 <dl className="result-card-stats">
