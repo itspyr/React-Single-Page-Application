@@ -198,7 +198,7 @@ export function ProfilePage({userName = "Your name", username = "", email = "", 
 
             <main className="profile-body">
                 <aside className="profile-sidebar">
-                    <h2 className="profile-sidebar-title">Manage your account</h2>
+                    <h2 style={{ color: "#0b1460" }} className="profile-sidebar-title">Manage your account</h2>
                     <ul className="profile-section-list">
                         {SECTIONS.map((section) => {
                             const isActive = section.id === activeId;
@@ -225,7 +225,7 @@ export function ProfilePage({userName = "Your name", username = "", email = "", 
                 <section className="profile-detail" aria-live="polite">
                     {activeSection ? (
                         <div className="profile-detail-content">
-                            <h2>{activeSection.id === "favorites" ? "Favorite planets" : activeSection.label}</h2>
+                            <h2 style={{ color: "#0b1460" }}>{activeSection.id === "favorites" ? "Favorite planets" : activeSection.label}</h2>
                             {renderSection(activeSection.id)}
                         </div>
                     ) : (

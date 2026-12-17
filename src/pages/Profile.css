@@ -1,6 +1,5 @@
 .profile {
     --profile-navy: #0b1460;
-    --profile-navy-dark: #070d3d;
     --profile-purple: #5b5fc7;
     --profile-lavender: #c9caf2;
     --profile-muted: #6b6fb3;
@@ -59,7 +58,6 @@
     inset: 0;
     z-index: 1;
     border: none;
-    padding: 0;
     background: transparent;
     cursor: pointer;
     display: flex;
@@ -115,7 +113,6 @@
     text-align: center;
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--profile-navy);
     border-bottom: 1px solid var(--profile-border);
 }
 .profile-section-list {
@@ -166,7 +163,14 @@
     color: var(--profile-muted);
     margin: 0;
 }
-.profile-detail-content { align-self: flex-start; width: 100%; }
+.profile-detail-content {
+    align-self: flex-start;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
 .profile-detail-content h2 { margin-top: 0; }
 .profile-detail-content p { color: var(--profile-muted); }
 .profile-fav-list {
@@ -175,6 +179,8 @@
     padding: 0;
     display: grid;
     gap: 0.6rem;
+    width: 100%;
+    max-width: 26rem;
 }
 .profile-fav-list li {
     display: flex;
@@ -211,6 +217,8 @@
 .profile-form {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    width: 100%;
     max-width: 26rem;
 }
 .profile-form label {
@@ -222,6 +230,9 @@
 .profile-form input[type="text"],
 .profile-form input[type="email"],
 .profile-form input[type="password"] {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
     padding: 0.7rem 0.85rem;
     border: 1px solid var(--profile-border);
     border-radius: 8px;
@@ -238,11 +249,12 @@
 .profile-form .profile-check {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
     font-weight: 400;
     color: var(--profile-muted);
 }
-.profile-form .profile-btn { margin-top: 1.25rem; align-self: flex-start; }
+.profile-form .profile-btn { margin-top: 1.25rem; }
 .profile-btn {
     padding: 0.75rem 1.5rem;
     border: 1px solid var(--profile-navy);
@@ -269,7 +281,9 @@
 .profile-detail-content .profile-msg.is-error { background: #fdecec; color: var(--profile-danger); }
 
 .profile-confirm {
+    width: 100%;
     max-width: 30rem;
+    box-sizing: border-box;
     padding: 1.25rem 1.5rem;
     border: 1px solid #f3c2c2;
     border-radius: 10px;
@@ -281,7 +295,7 @@
     font-weight: 700;
     font-size: 1.1rem;
 }
-.profile-confirm-actions { display: flex; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+.profile-confirm-actions { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap; }
 @media (max-width: 768px) {
     .profile { --profile-avatar: 100px; }
     .profile-avatar { left: 1.5rem; }
