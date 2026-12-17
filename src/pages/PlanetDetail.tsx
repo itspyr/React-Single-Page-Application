@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import CircularProgress from '@mui/material/CircularProgress'
 import PlanetSphere from '../components/PlanetSphere'
+import FavoriteButton from '../components/FavoriteButton'
 import { findPlanetByName } from '../services/planetService'
 import { getApiErrorMessage } from '../services/apiErrors'
 import { describePlanet, getAllStats } from '../utils/planetFormat'
@@ -84,6 +85,7 @@ function PlanetDetail() {
 
                 {current?.planet && (
                     <article className="detail-card">
+                        <FavoriteButton planetName={current.planet.name} className="detail-favorite" />
                         <PlanetSphere planet={current.planet} size="large" />
 
                         <div>

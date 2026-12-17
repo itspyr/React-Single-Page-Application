@@ -28,6 +28,7 @@
 }
 
 .detail-card {
+    position: relative; /* lets the favorite star sit in the top-right corner */
     display: grid;
     grid-template-columns: minmax(240px, 2fr) 3fr;
     gap: 2rem;
@@ -38,7 +39,22 @@
     color: #FCF9EC;
 }
 
+/* favorite star in the card's top-right corner
+   (extra classes so these win over the base star styles in FavoriteButton.css) */
+.detail-card .detail-favorite.favorite-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+}
+
+.detail-card .detail-favorite svg {
+    font-size: 1.75rem;
+}
+
 .search-page.detail-page h1 {
+    padding-right: 2.5rem; /* keeps long names clear of the star */
     margin: 0 0 1rem;
     font-size: 2.75rem;
     letter-spacing: 0;
@@ -78,6 +94,13 @@
     .detail-card {
         grid-template-columns: 1fr;
         padding: 1.25rem;
+    }
+
+    /* the star sits on the picture on phones, so give it a backing */
+    .detail-card .detail-favorite.favorite-btn {
+        top: 0.75rem;
+        right: 0.75rem;
+        background: rgba(0, 16, 91, 0.7);
     }
 
     .search-page.detail-page h1 {

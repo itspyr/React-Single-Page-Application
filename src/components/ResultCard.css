@@ -26,6 +26,12 @@
     letter-spacing: 0;
 }
 
+/* pulls the star left so its leftmost point lines up with the description text
+   (same 8px as on the explore cards) */
+.result-card-body .favorite-title .favorite-btn {
+    margin-left: -8px;
+}
+
 .result-card-description {
     margin: 0;
     color: #C9B5E0;
