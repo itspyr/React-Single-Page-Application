@@ -4,7 +4,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import axios from 'axios'
-import { getPlanetsFiltered } from './planetService'
+import { getPlanetsFiltered, apiSafeName, searchPlanetsByName, findPlanetByName } from './planetService'
 
 // replace the whole axios library with fakes for this file
 vi.mock('axios')
@@ -45,5 +45,39 @@ describe('getPlanetsFiltered', () => {
         const planets = await getPlanetsFiltered({}, 0)
 
         expect(planets).toEqual([{ name: 'Mars' }])
+    })
+})
+
+// Planet names like "BD+20 2457 b" break the API, so the app never sends a "+"
+describe('names with a "+" in them', () => {
+    beforeEach(() => {
+        vi.mocked(axios.get).mockReset()
+        vi.stubEnv('VITE_API_KEY', 'test-key')
+    })
+
+    it('apiSafeName: sends the longest piece without the "+"', () => {
+        expect(apiSafeName('BD+20 2457 b')).toBe('20 2457 b')
+        expect(apiSafeName('BD+')).toBe('BD')
+        expect(apiSafeName('Mars')).toBe('Mars') // no "+" = unchanged
+    })
+
+    it('searchPlanetsByName: never sends "+" and filters back to the full name', async () => {
+        vi.mocked(axios.get).mockResolvedValue({
+            data: [{ name: 'BD+20 2457 b' }, { name: 'HD 20 2457 b' }], // both contain "20 2457 b"
+        })
+
+        const planets = await searchPlanetsByName('BD+20 2457 b')
+
+        const [, options] = vi.mocked(axios.get).mock.calls[0]
+        expect(options?.params).toEqual({ name: '20 2457 b', offset: 0 }) // no "+" sent
+        expect(planets).toEqual([{ name: 'BD+20 2457 b' }]) // the other planet is filtered out
+    })
+
+    it('findPlanetByName: the planet page can open a "+" planet', async () => {
+        vi.mocked(axios.get).mockResolvedValue({ data: [{ name: 'BD+20 2457 b' }] })
+
+        const planet = await findPlanetByName('bd+20 2457 b', undefined, true)
+
+        expect(planet).toEqual({ name: 'BD+20 2457 b' })
     })
 })

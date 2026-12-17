@@ -7,7 +7,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import SearchBar from './SearchBar'
+import SearchBar from '../components/SearchBar.tsx'
 
 // the search bar fetches suggestions while you type; make sure no real API call can happen
 vi.mock('../services/planetService.ts', () => ({
