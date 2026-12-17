@@ -37,17 +37,34 @@ export async function getPlanetsBatch(filters: PlanetFilters, offset: number, pa
     return results.flat()                    // [[30], [30], [30]] -> [90]
 }
 
+// The API errors on names with a "+" in them (like "BD+20 2457 b"), so we never send one.
+// Instead we send the longest piece between the "+" signs ("20 2457 b"), which the API
+// CAN search, and then keep only the planets whose name contains the full text.
+// Names without a "+" are sent exactly as typed.
+export function apiSafeName(name: string): string {
+    if (!name.includes('+')) return name
+    const pieces = name.split('+').map((piece) => piece.trim())
+    return pieces.reduce((longest, piece) => (piece.length > longest.length ? piece : longest), '')
+}
+
 // raw name search: every planet whose name CONTAINS the text (API's own rule), 30 at a time
 export async function searchPlanetsByName(
     planetSearchedByUser: string,
     signal?: AbortSignal,
     offset = 0
 ): Promise<Planet[]> {
+    const sendName = apiSafeName(planetSearchedByUser)
     const response = await axios.get<Planet[]>(PLANETS_URL, {
-        params: { name: planetSearchedByUser, offset },
+        params: { name: sendName, offset },
         headers: { 'X-Api-Key': import.meta.env.VITE_API_KEY },
         signal,
     })
+
+    // we searched for a piece of the name, so filter back down to the full text
+    if (sendName !== planetSearchedByUser) {
+        const full = planetSearchedByUser.trim().toLowerCase()
+        return response.data.filter((planet) => planet.name.toLowerCase().includes(full))
+    }
     return response.data
 }
 

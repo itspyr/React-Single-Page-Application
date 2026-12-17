@@ -4,8 +4,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import Explore from './Explore'
-import { getPlanetsBatch } from '../services/planetService'
+import Explore from '../pages/Explore.tsx'
+import { getPlanetsBatch } from '../services/planetService.ts'
 
 // fake the API layer: Explore loads planets on open, we don't want real requests
 vi.mock('../services/planetService', () => ({
