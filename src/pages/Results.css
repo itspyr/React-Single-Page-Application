@@ -46,7 +46,7 @@
 .results-count {
     margin: 0 0 1.25rem;
     text-align: left;
-    color: #C9B5E0;
+    color: #6061B6; /* same periwinkle as the search bar */
     font-size: 1.1rem;
     font-weight: 500;
     letter-spacing: 0;
